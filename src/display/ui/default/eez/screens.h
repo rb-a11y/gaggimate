@@ -289,11 +289,11 @@ typedef struct _objects_t {
     lv_obj_t *obj36;
     lv_obj_t *obj37;
     lv_obj_t *profile_chart;
-    lv_obj_t *obj38;
+    lv_obj_t *profile_simple_toggle;
     lv_obj_t *obj39;
     lv_obj_t *image_preview;
     lv_obj_t *profile_preview;
-    lv_obj_t *obj40;
+    lv_obj_t *profile_chart_toggle;
     lv_obj_t *obj41;
     lv_obj_t *list_view;
     lv_obj_t *obj42;

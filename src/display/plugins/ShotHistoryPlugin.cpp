@@ -720,6 +720,7 @@ void ShotHistoryPlugin::flushBuffer() {
 
 // Index management methods
 bool ShotHistoryPlugin::ensureIndexExists() {
+    std::lock_guard<std::recursive_mutex> indexGuard(indexMutex);
     if (fs->exists("/h/index.bin")) {
         // Validate existing index header
         File indexFile = fs->open("/h/index.bin", "r");
@@ -758,6 +759,7 @@ bool ShotHistoryPlugin::ensureIndexExists() {
 }
 
 bool ShotHistoryPlugin::appendToIndex(const ShotIndexEntry &entry) {
+    std::lock_guard<std::recursive_mutex> indexGuard(indexMutex);
     if (!ensureIndexExists()) {
         return false;
     }
@@ -808,6 +810,7 @@ bool ShotHistoryPlugin::appendToIndex(const ShotIndexEntry &entry) {
 }
 
 void ShotHistoryPlugin::updateIndexMetadata(uint32_t shotId, uint8_t rating, uint16_t volume) {
+    std::lock_guard<std::recursive_mutex> indexGuard(indexMutex);
     File indexFile = fs->open("/h/index.bin", "r+");
     if (!indexFile) {
         ESP_LOGE("ShotHistoryPlugin", "Failed to open index file for metadata update");
@@ -844,6 +847,7 @@ void ShotHistoryPlugin::updateIndexMetadata(uint32_t shotId, uint8_t rating, uin
 }
 
 void ShotHistoryPlugin::markIndexDeleted(uint32_t shotId) {
+    std::lock_guard<std::recursive_mutex> indexGuard(indexMutex);
     File indexFile = fs->open("/h/index.bin", "r+");
     if (!indexFile) {
         ESP_LOGE("ShotHistoryPlugin", "Failed to open index file for deletion marking");
@@ -908,7 +912,12 @@ bool ShotHistoryPlugin::deleteAllHistory(size_t &deleted) {
     directory.close();
 
     // Reset the index first so a shot finishing meanwhile lands in the new one; the id counter stays monotonic
-    if ((fs->exists("/h/index.bin") && !fs->remove("/h/index.bin")) || !ensureIndexExists()) {
+    bool reset;
+    {
+        std::lock_guard<std::recursive_mutex> indexGuard(indexMutex);
+        reset = (!fs->exists("/h/index.bin") || fs->remove("/h/index.bin")) && ensureIndexExists();
+    }
+    if (!reset) {
         ESP_LOGE("ShotHistoryPlugin", "Failed to reset the history index, nothing deleted");
         return false;
     }
@@ -1054,11 +1063,14 @@ void ShotHistoryPlugin::rebuildIndex() {
         pluginManager->trigger(startEvent);
     }
 
-    // Delete existing index
-    fs->remove("/h/index.bin");
-
-    // Create new empty index
-    if (!ensureIndexExists()) {
+    // Replace the index with an empty one in a single step
+    bool created;
+    {
+        std::lock_guard<std::recursive_mutex> indexGuard(indexMutex);
+        fs->remove("/h/index.bin");
+        created = ensureIndexExists();
+    }
+    if (!created) {
         ESP_LOGE("ShotHistoryPlugin", "Failed to create index during rebuild");
         // Emit error event
         if (pluginManager) {

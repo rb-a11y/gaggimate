@@ -358,9 +358,14 @@ export function SystemTab() {
 
   const onUpdate = useCallback(
     component => {
+      // The machine refuses too; this is just so the button does not look broken.
+      if (machine.value.status.process?.a) {
+        alert(t`Stop the current process before updating`);
+        return;
+      }
       apiService.send({ tp: 'req:ota-start', cp: component });
     },
-    [apiService],
+    [apiService, t],
   );
 
   const [rebuilding, setRebuilding] = useState(false);

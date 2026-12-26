@@ -47,6 +47,7 @@ void Heater::loop() {
     if (sensor->isErrorState() || setpoint <= 0.0f) {
         simplePid->setMode(SimplePID::Control::manual);
         requestOutput(false);
+        stallDetector.reset();
         temperature = sensor->read();
         return;
     }
@@ -100,6 +101,13 @@ void Heater::autotune(int testTimeSec, int windowSize, int heaterWattage) {
 void Heater::loopPid() {
     softPwm(TUNER_OUTPUT_SPAN);
     temperature = sensor->read();
+    if (stallDetector.stalled(temperature, setpoint, relayOn, millis())) {
+        ESP_LOGE(LOG_TAG, "Heater on but temperature not rising (%.1f°C), is the sensor attached?", temperature);
+        stop();
+        if (error_callback)
+            error_callback();
+        return;
+    }
 
     // Calculate and set disturbance feedforward BEFORE PID update
     // Only apply thermal feedforward when Kf>0, valve is open, and water is flowing
@@ -241,7 +249,10 @@ void Heater::requestOutput(bool on) {
         writeOutput(on);
 }
 
-void Heater::writeOutput(bool on) { digitalWrite(heaterPin, on ? HIGH : LOW); }
+void Heater::writeOutput(bool on) {
+    relayOn = on;
+    digitalWrite(heaterPin, on ? HIGH : LOW);
+}
 
 void Heater::plot(float optimumOutput, float outputScale, uint8_t everyNth) {
     if (plotCount >= everyNth) {

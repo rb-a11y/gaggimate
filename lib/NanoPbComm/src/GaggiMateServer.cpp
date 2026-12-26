@@ -35,6 +35,10 @@ void GaggiMateServer::init(const String &deviceName, const String &hardware, con
     _link.onSelect([this](LinkType active) { onLinkSelected(active); });
     _link.onReject([this](LinkType) { _ble.disconnect(); }); // only BLE can lose, UART preempts
     _endpoint.begin();
+    _ble.onUpdateStart([this]() {
+        if (_updateStartCb)
+            _updateStartCb();
+    });
     _ble.init(deviceName, pairingWindow);
 
     if (_uart) {

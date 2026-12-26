@@ -7,7 +7,7 @@
 
 const String LOG_TAG = F("MQTTPlugin");
 
-bool MQTTPlugin::connect(Controller *controller) {
+bool MQTTPlugin::connect(Controller *controller, int attempts) {
     const Settings &settings = controller->getSettings();
     const String ip = settings.getHomeAssistantIP();
     const int haPort = settings.getHomeAssistantPort();
@@ -18,13 +18,14 @@ bool MQTTPlugin::connect(Controller *controller) {
     client.begin(ip.c_str(), haPort, net);
     client.setKeepAlive(10);
     ESP_LOGI(LOG_TAG.c_str(), "Connecting to %s:%d", ip.c_str(), haPort);
-    for (int i = 0; i < MQTT_CONNECTION_RETRIES; i++) {
-        ESP_LOGD(LOG_TAG.c_str(), "Attempt (%d/%d)", i + 1, MQTT_CONNECTION_RETRIES);
+    for (int i = 0; i < attempts; i++) {
+        ESP_LOGD(LOG_TAG.c_str(), "Attempt (%d/%d)", i + 1, attempts);
         if (client.connect(clientId.c_str(), haUser.c_str(), haPassword.c_str())) {
             ESP_LOGI(LOG_TAG.c_str(), "Successfully connected");
             return true;
         }
-        delay(MQTT_CONNECTION_DELAY);
+        if (i + 1 < attempts)
+            delay(MQTT_CONNECTION_DELAY);
     }
     ESP_LOGW(LOG_TAG.c_str(), "Connection failed");
     return false;
@@ -127,7 +128,19 @@ void MQTTPlugin::publishBrewState(const char *state) {
     publish("controller/brew/state", json);
 }
 
+// One attempt at a time, and never during a process: connect() blocks the main loop.
+void MQTTPlugin::loop() {
+    client.loop();
+    if (client.connected() || controller == nullptr || controller->isActive() || WiFi.status() != WL_CONNECTED ||
+        millis() - lastReconnect < MQTT_RECONNECT_INTERVAL_MS)
+        return;
+    lastReconnect = millis();
+    if (connect(controller, 1))
+        publishDiscovery(controller);
+}
+
 void MQTTPlugin::setup(Controller *controller, PluginManager *pluginManager) {
+    this->controller = controller;
     pluginManager->on("controller:wifi:connect", [this, controller](const Event &) {
         if (!connect(controller))
             return;

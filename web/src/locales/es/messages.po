@@ -5343,6 +5343,10 @@ msgstr "Motivo de parada"
 msgid "Stop replay and restore chart"
 msgstr "Detener reproducción y restaurar gráfica"
 
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Stop the current process before updating"
+msgstr "Detén el proceso actual antes de actualizar"
+
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgid "Stop when"
 msgstr "Detener cuando"

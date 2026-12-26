@@ -5343,6 +5343,10 @@ msgstr "Raison de l'arrêt"
 msgid "Stop replay and restore chart"
 msgstr "Arrêter la relecture et restaurer le graphique"
 
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Stop the current process before updating"
+msgstr "Arrêtez le processus en cours avant la mise à jour"
+
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgid "Stop when"
 msgstr "Arrêter quand"

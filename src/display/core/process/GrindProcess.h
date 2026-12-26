@@ -16,6 +16,7 @@ class GrindProcess : public Process {
     unsigned long started;
     unsigned long finished{};
     double currentVolume = 0;
+    bool timedOut = false;
     VolumetricRateCalculator volumetricRateCalculator{static_cast<double>(PREDICTIVE_TIME)};
 
     explicit GrindProcess(ProcessTarget target = ProcessTarget::TIME, int time = 0, double volume = 0, double grindDelay = 0.0)
@@ -44,7 +45,9 @@ class GrindProcess : public Process {
             double currentRate = volumetricRateCalculator.getRate();
             ESP_LOGI("GrindProcess", "Current rate: %f, Current volume: %f, Expected Offset: %f", currentRate, currentVolume,
                      currentRate * grindDelay);
-            if (currentVolume + currentRate * grindDelay > grindVolume && active) {
+            if (active)
+                timedOut = millis() - started >= GRIND_SAFETY_DURATION_MS;
+            if ((timedOut || currentVolume + currentRate * grindDelay > grindVolume) && active) {
                 active = false;
                 finished = millis();
             }
@@ -52,6 +55,8 @@ class GrindProcess : public Process {
     }
 
     double getNewDelayTime() {
+        if (timedOut)
+            return -1; // no real weight to learn the delay from
         double newDelay = grindDelay + volumetricRateCalculator.getOvershootAdjustMillis(grindVolume, currentVolume);
         ESP_LOGI("GrindProcess", "Setting new delay time - Old: %2f, Expected Volume: %f, Actual Volume: %2f, New Delay: %f",
                  grindDelay, grindVolume, currentVolume, newDelay);

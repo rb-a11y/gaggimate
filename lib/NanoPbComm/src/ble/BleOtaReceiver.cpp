@@ -10,8 +10,8 @@ bool BleOtaReceiver::begin(NimBLEServer *server) {
     if (service == nullptr)
         return false;
 
-    NimBLECharacteristic *rxChar =
-        service->createCharacteristic(gm_ble_ota::RX_CHAR_UUID, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR);
+    NimBLECharacteristic *rxChar = service->createCharacteristic(
+        gm_ble_ota::RX_CHAR_UUID, NIMBLE_PROPERTY::WRITE | NIMBLE_PROPERTY::WRITE_NR | NIMBLE_PROPERTY::WRITE_ENC);
     if (rxChar == nullptr)
         return false;
     rxChar->setCallbacks(this);
@@ -62,6 +62,8 @@ bool BleOtaReceiver::beginUpdate() {
     _receivedSize = 0;
     _nextPart = 0;
     _updating = true;
+    if (_onStart)
+        _onStart();
     ESP_LOGI(LOG_TAG, "Receiving %u bytes in %u parts into %s", static_cast<unsigned>(_expectedSize), _parts,
              _otaPartition->label);
     return true;
@@ -128,8 +130,11 @@ void BleOtaReceiver::finishTask(void *arg) {
 }
 
 void BleOtaReceiver::onDisconnect() {
-    if (_otaHandle != 0 && !_finishing)
+    if (_finishing)
+        return;
+    if (_otaHandle != 0)
         abortUpdate("Disconnected");
+    _updating = false; // a sender that left before the update began must not block the outputs
 }
 
 void BleOtaReceiver::onWrite(NimBLECharacteristic *characteristic) {

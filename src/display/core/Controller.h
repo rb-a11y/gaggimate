@@ -134,7 +134,6 @@ class Controller {
     void deactivateGrind();
     void activateStandby();
     void deactivateStandby();
-    void onOTAUpdate();
     void onScreenReady();
     void onTargetToggle();
     void onTargetChange(ProcessTarget target);
@@ -290,9 +289,9 @@ class Controller {
     RelayCommand lastWater{};
     bool lastAlt = false;
     std::atomic<bool> controlStateSent{false};
-    std::atomic<bool> stateResendPending{false}; // set from comms threads, serviced in loop()
+    std::atomic<bool> stateResendPending{false};        // set from comms threads, serviced in loop()
     std::atomic<bool> forgetControllerRequested{false}; // set by forgetController(), serviced in loop()
-    unsigned long settleResendAt = 0;            // one full re-send once a fresh link has settled (0 = none)
+    unsigned long settleResendAt = 0;                   // one full re-send once a fresh link has settled (0 = none)
     static const unsigned long STATE_SETTLE_RESEND_MS = 5000;
     void requestStateResend() { stateResendPending = true; }
 
@@ -306,7 +305,6 @@ class Controller {
     std::unique_ptr<Process> currentProcess;
     std::unique_ptr<Process> lastProcess;
 
-    unsigned long grindActiveUntil = 0;
     unsigned long lastPing = 0;
     unsigned long lastProgress = 0;
     unsigned long lastAction = 0;

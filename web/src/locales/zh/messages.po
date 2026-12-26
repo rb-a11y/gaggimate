@@ -5343,6 +5343,10 @@ msgstr "停止原因"
 msgid "Stop replay and restore chart"
 msgstr "停止回放并恢复图表"
 
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Stop the current process before updating"
+msgstr "请先停止当前进程再更新"
+
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgid "Stop when"
 msgstr "停止条件"

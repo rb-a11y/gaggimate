@@ -13,6 +13,7 @@
 #include <display/models/profile.h>
 #include <display/plugins/BLEScalePlugin.h>
 #include <display/plugins/ShotHistoryPlugin.h>
+#include <display/util/OriginCheck.h>
 #include <display/webassets/web_ui_manifest.h>
 #include <esp32-hal-psram.h>
 #include <esp_core_dump.h>
@@ -157,7 +158,22 @@ void WebUIPlugin::serveWebAsset(AsyncWebServerRequest *request) {
     request->send(response);
 }
 
+static bool originAllowed(AsyncWebServerRequest *request) {
+    if (!request->hasHeader("Origin"))
+        return true;
+    return isOriginAllowed(request->header("Origin").c_str(), request->host().c_str());
+}
+
 void WebUIPlugin::setupServer() {
+#ifndef GAGGIMATE_SIM // the simulator's web server shim has no middleware
+    // Runs before every handler, including the WebSocket upgrade.
+    server.addMiddleware([](AsyncWebServerRequest *request, ArMiddlewareNext next) {
+        if (originAllowed(request))
+            next();
+        else
+            request->send(403, "text/plain", "Cross-origin request refused");
+    });
+#endif
     server.on("/connecttest.txt", [](AsyncWebServerRequest *request) {
         request->redirect("http://logout.net");
     }); // windows 11 captive portal workaround
@@ -308,6 +324,11 @@ void WebUIPlugin::handleOTASettings(JsonDocument &request) {
 }
 
 void WebUIPlugin::handleOTAStart(JsonDocument &request) {
+    // Flashing stalls the control loops, so never start in the middle of a brew, grind or autotune.
+    if (controller->isActive() || controller->isAutotuning()) {
+        updateOTAStatus("");
+        return;
+    }
     updating = true;
     if (request["cp"].is<String>()) {
         updateComponent = request["cp"].as<String>();
@@ -855,7 +876,6 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
 void WebUIPlugin::handleBLEScaleList(AsyncWebServerRequest *request) {
     JsonDocument doc(&psramAllocator);
     JsonArray scalesArray = doc.to<JsonArray>();
-    std::vector<DiscoveredDevice> devices = BLEScales.getDiscoveredScales();
     for (const DiscoveredDevice &device : BLEScales.getDiscoveredScales()) {
         JsonDocument scale(&psramAllocator);
         scale["uuid"] = device.getAddress().toString();
@@ -945,7 +965,6 @@ void WebUIPlugin::updateOTAStatus(const String &version) {
     doc["displayResetReason"] = static_cast<int>(esp_reset_reason());
     doc["displayIPAddress"] = WiFi.status() == WL_CONNECTED ? WiFi.localIP().toString() : "";
     doc["displayAPAddress"] = apMode ? WiFi.softAPIP().toString() : "";
-    doc["latestVersion"] = ota->getCurrentVersion();
     doc["channel"] = settings.getOTAChannel();
     doc["updating"] = updating;
     // LittleFS usage metrics
@@ -1003,6 +1022,10 @@ static String profileImageTempPath(const String &id) { return String(profile_ima
 void WebUIPlugin::handleProfileImageBody(AsyncWebServerRequest *request, uint8_t *data, size_t len, size_t index, size_t total) {
     if (request->method() != HTTP_POST)
         return;
+#ifndef GAGGIMATE_SIM
+    if (!originAllowed(request)) // body chunks arrive before the middleware runs
+        return;
+#endif
     const String id = request->arg("id");
     if (index == 0) {
         if (imageUploadFile)

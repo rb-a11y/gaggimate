@@ -32,6 +32,9 @@ void SmartGrindPlugin::controlRelay(String command) {
     Settings &settings = controller->getSettings();
     String serverPath = "http://" + settings.getSmartGrindIp() + "/cm?cmnd=" + command;
     http.begin(serverPath);
+    // Runs on the brew logic task, so an offline plug must fail fast.
+    http.setConnectTimeout(1000);
+    http.setTimeout(1000);
     int responseCode = http.GET();
     if (responseCode != 200) {
         printf("Failed to switch Relay\n");

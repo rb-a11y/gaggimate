@@ -294,8 +294,8 @@ void action_on_screen_load(lv_event_t *e) {
     applyClickArea(objects.select_profile_1, 30);
     applyClickArea(objects.previous_profile_1, 30);
     applyClickArea(objects.next_profile_1, 30);
-    applyClickArea(objects.obj47, 20); // profile image/details toggle
-    applyClickArea(objects.obj48, 20);
+    applyClickArea(objects.profile_simple_toggle, 20); // profile image/details toggle
+    applyClickArea(objects.profile_chart_toggle, 20);
     applyClickArea(objects.btn_brew_1, 15);
     applyClickArea(objects.btn_steam_1, 15);
     applyClickArea(objects.btn_water_1, 15);

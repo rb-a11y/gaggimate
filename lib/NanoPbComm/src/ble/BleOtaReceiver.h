@@ -7,6 +7,7 @@
 #include <Arduino.h>
 #include <NimBLEDevice.h>
 #include <esp_ota_ops.h>
+#include <functional>
 
 // Controller side of the BLE firmware update (protocol in BleOta.h); streams each part straight into the inactive app partition.
 class BleOtaReceiver final : public NimBLECharacteristicCallbacks {
@@ -17,6 +18,7 @@ class BleOtaReceiver final : public NimBLECharacteristicCallbacks {
     bool begin(NimBLEServer *server);
 
     bool isUpdating() const { return _updating; }
+    void onStart(std::function<void()> cb) { _onStart = std::move(cb); }
     // Drop a half-received update when the link goes away.
     void onDisconnect();
 
@@ -25,6 +27,7 @@ class BleOtaReceiver final : public NimBLECharacteristicCallbacks {
     static constexpr uint32_t FINISH_TASK_STACK = 6144;
     static constexpr uint32_t RESTART_DELAY_MS = 3000;
 
+    std::function<void()> _onStart;
     NimBLEServer *_server = nullptr;
     NimBLECharacteristic *_txChar = nullptr;
     volatile bool _updating = false; // written from the NimBLE task, read from the controller loop

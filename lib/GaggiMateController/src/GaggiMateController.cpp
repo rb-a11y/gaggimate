@@ -180,7 +180,7 @@ void GaggiMateController::setup() {
 
     // A display plugged onto the board talks over the ext header: ext4 = our RX, ext5 = our TX.
     _comms.enableUart(_config.ext4Pin, _config.ext5Pin);
-    // Flash writes stall the control loops, so a UART update starts from all outputs off.
+    // Flash writes stall the control loops, so a firmware update starts from all outputs off.
     _comms.onUpdateStart([this]() { stopOutputs(); });
     // Steam switch held at power-on opens the BLE pairing window; read it here since steamBtn->setup() runs later.
     _comms.init("GPBLS", _config.name.c_str(), _version, capabilities, isBondingSwitchOn());
@@ -260,7 +260,7 @@ void GaggiMateController::setup() {
             return;
         Heater *target = index == 0 ? this->heater.get() : this->heater2.get();
         handlePing();
-        if (errorState != ERROR_CODE_NONE || _comms.isUartUpdating()) {
+        if (errorState != ERROR_CODE_NONE || _comms.isUpdating()) {
             return;
         }
         if (mode == BoilerControlMode::Temperature) {
@@ -281,7 +281,7 @@ void GaggiMateController::setup() {
             return;
         }
         handlePing();
-        if (errorState != ERROR_CODE_NONE || _comms.isUartUpdating()) {
+        if (errorState != ERROR_CODE_NONE || _comms.isUpdating()) {
             return;
         }
         if (mode == PumpControlMode::Power) {
@@ -302,7 +302,7 @@ void GaggiMateController::setup() {
     // index 2 = steam refill, index 3 = steam-pressure hot-water valve.
     _comms.onRelayControl([this](uint8_t index, bool open) {
         handlePing();
-        if (errorState != ERROR_CODE_NONE || _comms.isUartUpdating()) {
+        if (errorState != ERROR_CODE_NONE || _comms.isUpdating()) {
             return;
         }
         if (_config.capabilites.dualBoiler) {
@@ -379,7 +379,7 @@ void GaggiMateController::setup() {
         if (_config.capabilites.dualBoiler && !hardwareSessionReady)
             return;
         handlePing();
-        if (errorState != ERROR_CODE_NONE || _comms.isUartUpdating()) { // don't re-engage the heater while faulted
+        if (errorState != ERROR_CODE_NONE || _comms.isUpdating()) { // don't re-engage the heater while faulted
             return;
         }
         this->heater->autotune(static_cast<int>(testTimeSec), static_cast<int>(windowSize), static_cast<int>(heaterWattage));

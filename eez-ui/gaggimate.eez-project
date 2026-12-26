@@ -11545,6 +11545,7 @@
                     {
                       "objID": "1042e4ff-d3bb-4951-9593-5f8a71e9a493",
                       "type": "LVGLButtonWidget",
+                      "identifier": "profileSimpleToggle",
                       "left": 140,
                       "top": -140,
                       "width": 30,
@@ -11765,6 +11766,7 @@
                     {
                       "objID": "e3f99c19-02e3-4056-a391-067542088143",
                       "type": "LVGLButtonWidget",
+                      "identifier": "profileChartToggle",
                       "left": 140,
                       "top": -140,
                       "width": 30,

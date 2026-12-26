@@ -2,6 +2,7 @@
 #define HEATER_H
 #include "Autotune/Autotune.h"
 #include "Max31855Thermocouple.h"
+#include "StallDetector.h"
 #include "TemperatureSensor.h"
 #include <SimplePID/SimplePID.h>
 #include <atomic>
@@ -69,6 +70,8 @@ class Heater {
     float output = 0.0f;
     float setpoint = 0.0f;
     int plotCount = 0;
+    bool relayOn = false;
+    StallDetector stallDetector;
 
     unsigned long windowStartTime = 0;
 

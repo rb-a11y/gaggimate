@@ -27,6 +27,7 @@ class BleServerTransport : public Transport, public NimBLEServerCallbacks, publi
     bool isConnected() const override;
     size_t maxDatagram() const override { return BLE_MAX_DATAGRAM; }
     bool isUpdating() const { return _ota.isUpdating(); };
+    void onUpdateStart(std::function<void()> cb) { _ota.onStart(std::move(cb)); }
 
     // Link-layer disconnect for the ping watchdog: LL_TERMINATE_IND propagates even when GATT writes silently drop.
     void disconnect();

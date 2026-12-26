@@ -21,6 +21,7 @@
 // themselves stay on the default heap (tiny: an id + a string handle).
 using PsramString = std::basic_string<char, std::char_traits<char>, PsramStlAllocator<char>>;
 static std::unordered_map<uint32_t, PsramString> rxBuffers;
+static constexpr size_t MAX_MESSAGE_BYTES = 64 * 1024;
 
 // Serialize a JsonDocument straight into a PSRAM-backed WebSocket message
 // buffer — one exact-sized allocation, off the internal heap. [GM-139]
@@ -199,12 +200,16 @@ void WebSocketHandler::handleWebSocketData(AsyncWebSocket *server, AsyncWebSocke
     auto *info = static_cast<AwsFrameInfo *>(arg);
     const uint32_t cid = client->id();
 
+    if (info->len > MAX_MESSAGE_BYTES) {
+        rxBuffers.erase(cid);
+        client->close(1009); // message too big
+        return;
+    }
+
     if (info->index == 0) {
         auto &buf = rxBuffers[cid];
         buf.clear();
-        if (info->len <= 64 * 1024) {
-            buf.reserve(info->len);
-        }
+        buf.reserve(info->len);
     }
 
     auto &buf = rxBuffers[cid];

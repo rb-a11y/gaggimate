@@ -5343,6 +5343,10 @@ msgstr "Stoppgrund"
 msgid "Stop replay and restore chart"
 msgstr "Replay stoppen und Diagramm wiederherstellen"
 
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Stop the current process before updating"
+msgstr "Beende den laufenden Vorgang vor dem Update"
+
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgid "Stop when"
 msgstr "Stoppen, wenn"

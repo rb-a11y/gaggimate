@@ -24,3 +24,13 @@ jobs:
         run: platformio check -e display --fail-on-defect=medium -f "-<*>" -f "+<src/display/>" -f "-<src/display/ui>"
       - name: Run static code analysis for controller
         run: platformio check -e controller --fail-on-defect=medium -f "-<*>" -f "+<src/controller/>"
+      - name: Run firmware unit tests
+        run: platformio test -e native
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install web packages
+        run: npm ci
+        working-directory: web
+      - name: Run web tests
+        run: node --test web/test/*.test.js

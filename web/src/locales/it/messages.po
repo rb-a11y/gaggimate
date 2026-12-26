@@ -5347,6 +5347,10 @@ msgstr "Motivo di arresto"
 msgid "Stop replay and restore chart"
 msgstr "Interrompi il replay e ripristina il grafico"
 
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Stop the current process before updating"
+msgstr "Arresta il processo in corso prima di aggiornare"
+
 #: src/pages/ProfileEdit/ExtendedPhase.jsx
 msgid "Stop when"
 msgstr "Arresta quando"

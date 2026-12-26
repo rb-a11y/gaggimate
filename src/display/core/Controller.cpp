@@ -740,8 +740,6 @@ void Controller::loopLogic() {
 
     unsigned long now = millis();
 
-    if (grindActiveUntil != 0 && now > grindActiveUntil)
-        deactivateGrind();
     if (mode != MODE_STANDBY && settings.getStandbyTimeout() > 0 && now > lastAction + settings.getStandbyTimeout())
         activateStandby();
 
@@ -1096,6 +1094,8 @@ void Controller::updateControl() {
     float targetTemp = getTargetTemp();
     if (targetTemp > .0f) {
         targetTemp = targetTemp + static_cast<float>(settings.getTemperatureOffset());
+        // Imported profiles and web settings skip the buttons' limit.
+        targetTemp = std::min(targetTemp, static_cast<float>(MAX_TEMP));
     }
 
     bool altRelayActive = false;
@@ -1159,7 +1159,7 @@ void Controller::updateControl() {
         float targetSteamTemp = getTargetSteamTemp();
         BoilerCommand boiler2;
         boiler2.index = 1;
-        boiler2.setpoint = targetSteamTemp;
+        boiler2.setpoint = std::min(targetSteamTemp, static_cast<float>(MAX_TEMP));
         RelayCommand refill; // index 2 = refill valve
         refill.index = 2;
         RelayCommand water; // index 3 = steam-pressure hot-water valve
@@ -1456,11 +1456,6 @@ void Controller::onPressureRead(float pressure) {
 }
 
 void Controller::updateLastAction() { lastAction = millis(); }
-
-void Controller::onOTAUpdate() {
-    activateStandby();
-    updating = true;
-}
 
 void Controller::onProfileSave() const { profileManager->saveProfile(profileManager->getSelectedProfile()); }
 

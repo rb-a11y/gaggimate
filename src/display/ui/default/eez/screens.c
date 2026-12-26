@@ -278,11 +278,11 @@ static const char *object_names[] = {"standby_screen",
                                      "obj36",
                                      "obj37",
                                      "profile_chart",
-                                     "obj38",
+                                     "profile_simple_toggle",
                                      "obj39",
                                      "image_preview",
                                      "profile_preview",
-                                     "obj40",
+                                     "profile_chart_toggle",
                                      "obj41",
                                      "list_view",
                                      "obj42",
@@ -1034,7 +1034,7 @@ static void event_handler_cb_new_profile_screen_obj25(lv_event_t *e) {
     }
 }
 
-static void event_handler_cb_new_profile_screen_obj38(lv_event_t *e) {
+static void event_handler_cb_new_profile_screen_profile_simple_toggle(lv_event_t *e) {
     lv_event_code_t event = lv_event_get_code(e);
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
@@ -1045,7 +1045,7 @@ static void event_handler_cb_new_profile_screen_obj38(lv_event_t *e) {
     }
 }
 
-static void event_handler_cb_new_profile_screen_obj40(lv_event_t *e) {
+static void event_handler_cb_new_profile_screen_profile_chart_toggle(lv_event_t *e) {
     lv_event_code_t event = lv_event_get_code(e);
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
@@ -5744,10 +5744,10 @@ void create_screen_new_profile_screen() {
                         }
                         {
                             lv_obj_t *obj = lv_btn_create(parent_obj);
-                            objects.obj38 = obj;
+                            objects.profile_simple_toggle = obj;
                             lv_obj_set_pos(obj, 140, -140);
                             lv_obj_set_size(obj, 30, 30);
-                            lv_obj_add_event_cb(obj, event_handler_cb_new_profile_screen_obj38, LV_EVENT_ALL, flowState);
+                            lv_obj_add_event_cb(obj, event_handler_cb_new_profile_screen_profile_simple_toggle, LV_EVENT_ALL, flowState);
                             lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[eez_flow_get_selected_theme_index()][1]),
                                                       LV_PART_MAIN | LV_STATE_DEFAULT);
@@ -5809,10 +5809,10 @@ void create_screen_new_profile_screen() {
                         }
                         {
                             lv_obj_t *obj = lv_btn_create(parent_obj);
-                            objects.obj40 = obj;
+                            objects.profile_chart_toggle = obj;
                             lv_obj_set_pos(obj, 140, -140);
                             lv_obj_set_size(obj, 30, 30);
-                            lv_obj_add_event_cb(obj, event_handler_cb_new_profile_screen_obj40, LV_EVENT_ALL, flowState);
+                            lv_obj_add_event_cb(obj, event_handler_cb_new_profile_screen_profile_chart_toggle, LV_EVENT_ALL, flowState);
                             lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_radius(obj, 15, LV_PART_MAIN | LV_STATE_DEFAULT);
                             lv_obj_set_style_bg_color(obj, lv_color_hex(theme_colors[eez_flow_get_selected_theme_index()][1]),
@@ -6504,11 +6504,11 @@ void delete_screen_new_profile_screen() {
     objects.obj36 = 0;
     objects.obj37 = 0;
     objects.profile_chart = 0;
-    objects.obj38 = 0;
+    objects.profile_simple_toggle = 0;
     objects.obj39 = 0;
     objects.image_preview = 0;
     objects.profile_preview = 0;
-    objects.obj40 = 0;
+    objects.profile_chart_toggle = 0;
     objects.obj41 = 0;
     objects.list_view = 0;
     objects.obj42 = 0;
@@ -6731,13 +6731,13 @@ void tick_screen_new_profile_screen() {
     }
     {
         bool new_val = evalBooleanProperty(flowState, 26, 3, "Failed to evaluate Hidden flag");
-        bool cur_val = lv_obj_has_flag(objects.obj38, LV_OBJ_FLAG_HIDDEN);
+        bool cur_val = lv_obj_has_flag(objects.profile_simple_toggle, LV_OBJ_FLAG_HIDDEN);
         if (new_val != cur_val) {
-            tick_value_change_obj = objects.obj38;
+            tick_value_change_obj = objects.profile_simple_toggle;
             if (new_val) {
-                lv_obj_add_flag(objects.obj38, LV_OBJ_FLAG_HIDDEN);
+                lv_obj_add_flag(objects.profile_simple_toggle, LV_OBJ_FLAG_HIDDEN);
             } else {
-                lv_obj_clear_flag(objects.obj38, LV_OBJ_FLAG_HIDDEN);
+                lv_obj_clear_flag(objects.profile_simple_toggle, LV_OBJ_FLAG_HIDDEN);
             }
             tick_value_change_obj = NULL;
         }
@@ -8963,13 +8963,13 @@ void change_color_theme(uint32_t theme_index) {
         if (objects.profile_chart)
             lv_obj_set_style_border_color(objects.profile_chart, lv_color_hex(theme_colors[theme_index][10]),
                                           LV_PART_MAIN | LV_STATE_DEFAULT);
-        if (objects.obj38)
-            lv_obj_set_style_bg_color(objects.obj38, lv_color_hex(theme_colors[theme_index][1]), LV_PART_MAIN | LV_STATE_DEFAULT);
-        if (objects.obj38)
-            lv_obj_set_style_text_color(objects.obj38, lv_color_hex(theme_colors[theme_index][3]),
+        if (objects.profile_simple_toggle)
+            lv_obj_set_style_bg_color(objects.profile_simple_toggle, lv_color_hex(theme_colors[theme_index][1]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        if (objects.profile_simple_toggle)
+            lv_obj_set_style_text_color(objects.profile_simple_toggle, lv_color_hex(theme_colors[theme_index][3]),
                                         LV_PART_MAIN | LV_STATE_DEFAULT);
-        if (objects.obj38)
-            lv_obj_set_style_border_color(objects.obj38, lv_color_hex(theme_colors[theme_index][10]),
+        if (objects.profile_simple_toggle)
+            lv_obj_set_style_border_color(objects.profile_simple_toggle, lv_color_hex(theme_colors[theme_index][10]),
                                           LV_PART_MAIN | LV_STATE_DEFAULT);
         if (objects.obj39)
             lv_obj_set_style_text_color(objects.obj39, lv_color_hex(theme_colors[theme_index][3]),
@@ -8977,13 +8977,13 @@ void change_color_theme(uint32_t theme_index) {
         if (objects.profile_preview)
             lv_obj_set_style_border_color(objects.profile_preview, lv_color_hex(theme_colors[theme_index][10]),
                                           LV_PART_MAIN | LV_STATE_DEFAULT);
-        if (objects.obj40)
-            lv_obj_set_style_bg_color(objects.obj40, lv_color_hex(theme_colors[theme_index][1]), LV_PART_MAIN | LV_STATE_DEFAULT);
-        if (objects.obj40)
-            lv_obj_set_style_text_color(objects.obj40, lv_color_hex(theme_colors[theme_index][3]),
+        if (objects.profile_chart_toggle)
+            lv_obj_set_style_bg_color(objects.profile_chart_toggle, lv_color_hex(theme_colors[theme_index][1]), LV_PART_MAIN | LV_STATE_DEFAULT);
+        if (objects.profile_chart_toggle)
+            lv_obj_set_style_text_color(objects.profile_chart_toggle, lv_color_hex(theme_colors[theme_index][3]),
                                         LV_PART_MAIN | LV_STATE_DEFAULT);
-        if (objects.obj40)
-            lv_obj_set_style_border_color(objects.obj40, lv_color_hex(theme_colors[theme_index][10]),
+        if (objects.profile_chart_toggle)
+            lv_obj_set_style_border_color(objects.profile_chart_toggle, lv_color_hex(theme_colors[theme_index][10]),
                                           LV_PART_MAIN | LV_STATE_DEFAULT);
         if (objects.obj41)
             lv_obj_set_style_text_color(objects.obj41, lv_color_hex(theme_colors[theme_index][3]),

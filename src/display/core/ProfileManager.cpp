@@ -222,8 +222,13 @@ bool ProfileManager::saveProfile(Profile &profile) {
     JsonObject obj = doc.to<JsonObject>();
     writeProfile(obj, profile);
 
-    bool ok = serializeJson(doc, file) > 0;
+    serializeJson(doc, file);
     file.close();
+    // A full disk cuts the file short without an error, so compare sizes before replacing the old profile.
+    File written = _fs->open(tmpPath, "r");
+    bool ok = written && !doc.overflowed() && written.size() == measureJson(doc);
+    if (written)
+        written.close();
     // FAT (SD card) cannot rename onto an existing file, LittleFS can; remove first only if the plain rename fails.
     ok = ok && (_fs->rename(tmpPath, path) || (_fs->remove(path) && _fs->rename(tmpPath, path)));
     if (!ok && _fs->exists(path)) // keep the temp file if the old profile is already gone

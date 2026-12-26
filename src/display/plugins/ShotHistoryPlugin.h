@@ -7,6 +7,7 @@
 #include <display/core/Plugin.h>
 #include <display/core/utils.h>
 #include <display/models/shot_log_format.h>
+#include <mutex>
 
 constexpr size_t SHOT_HISTORY_INTERVAL = 100;
 constexpr size_t MIN_FREE_SPACE_BYTES = 500 * 1024;         // 500 KB reserved free space
@@ -47,6 +48,9 @@ class ShotHistoryPlugin : public Plugin {
     size_t readRecentEntries(ShotIndexEntry *outEntries, size_t maxCount);
 
   private:
+    // The recorder, web requests and the rebuild task all rewrite index.bin.
+    std::recursive_mutex indexMutex;
+
     // Index helper functions
     bool readIndexHeader(File &indexFile, ShotIndexHeader &header);
     int findEntryPosition(File &indexFile, const ShotIndexHeader &header, uint32_t shotId);

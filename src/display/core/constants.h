@@ -6,6 +6,7 @@ constexpr int PING_INTERVAL = 2000; // keepalive ping cadence (ms); feeds the co
 constexpr int PROGRESS_INTERVAL = 100;
 constexpr int HOT_WATER_SAFETY_DURATION_MS = 120000;
 constexpr int STEAM_SAFETY_DURATION_MS = 600000;
+constexpr int GRIND_SAFETY_DURATION_MS = 60000; // grind-by-weight stops here if the scale goes quiet
 constexpr int BREW_MIN_DURATION_MS = 5000;
 constexpr int BREW_MAX_DURATION_MS = 300000;
 constexpr int BREW_SAFETY_DURATION_MS = BREW_MAX_DURATION_MS;
