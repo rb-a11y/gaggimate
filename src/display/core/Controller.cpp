@@ -765,9 +765,29 @@ void Controller::loopControl() {
 
 bool Controller::isUpdating() const { return updating; }
 
-bool Controller::isAutotuning() const { return autotuning; }
+bool Controller::isAutotuning() const {
+    std::lock_guard<std::recursive_mutex> guard(processMutex);
+    return autotuning;
+}
 
-bool Controller::isReady() const { return !isUpdating() && !isErrorState() && !isAutotuning() && isMachineHardwareReady(); }
+bool Controller::isLocalOtaReserved() const {
+    std::lock_guard<std::recursive_mutex> guard(processMutex);
+    return localOtaAdmission.isReserved();
+}
+
+void Controller::setLocalOtaReserved(bool reserved) {
+    std::lock_guard<std::recursive_mutex> guard(processMutex);
+    localOtaAdmission.setReserved(reserved);
+}
+
+bool Controller::tryReserveLocalOta() {
+    std::lock_guard<std::recursive_mutex> guard(processMutex);
+    return localOtaAdmission.tryReserve(isActiveLocked(), autotuning);
+}
+
+bool Controller::isReady() const {
+    return localOtaAdmission.canStartProcess(false, updating, isAutotuning(), isErrorState(), isMachineHardwareReady());
+}
 
 const char *systemStateKey(SystemState state) {
     static const char *const KEYS[] = {"starting", "waiting", "ready", "updating", "autotuning", "mismatch", "error"};
@@ -775,7 +795,7 @@ const char *systemStateKey(SystemState state) {
 }
 
 SystemState Controller::getSystemState() const {
-    if (isUpdating())
+    if (isUpdating() || isLocalOtaReserved())
         return SYSTEM_UPDATING;
     if (isAutotuning())
         return SYSTEM_AUTOTUNING;
@@ -817,13 +837,20 @@ bool Controller::isVolumetricAvailable() const {
 }
 
 void Controller::autotune(int testTime, int samples, int heaterWattage) {
-    if (isActive() || !isReady()) {
+    bool canStart = false;
+    {
+        std::lock_guard<std::recursive_mutex> guard(processMutex);
+        canStart = !isActiveLocked() && isReady();
+        if (canStart) {
+            autotuning = true;
+        }
+    }
+    if (!canStart) {
         return;
     }
     if (mode != MODE_STANDBY) {
         activateStandby();
     }
-    autotuning = true;
     comms.sendAutotune(testTime, samples, heaterWattage);
     pluginManager->trigger("controller:autotune:start");
 }
@@ -843,7 +870,7 @@ void Controller::startProcess(Process *process) {
 }
 
 void Controller::startProcessLocked(std::unique_ptr<Process> process, std::vector<const char *> &events) {
-    if (isActiveLocked() || !isReady()) {
+    if (!localOtaAdmission.canStartProcess(isActiveLocked(), updating, autotuning, isErrorState(), isMachineHardwareReady())) {
         return;
     }
     processCompleted = false;
@@ -854,6 +881,8 @@ void Controller::startProcessLocked(std::unique_ptr<Process> process, std::vecto
 }
 
 void Controller::dispatchEvents(const std::vector<const char *> &events) {
+    if (pluginManager == nullptr)
+        return;
     for (const auto *eventId : events) {
         pluginManager->trigger(eventId);
     }
@@ -907,7 +936,8 @@ float Controller::getTargetSteamTemp() const {
 }
 
 void Controller::setTargetTemp(float temperature) {
-    pluginManager->trigger("boiler:targetTemperature:change", "value", temperature);
+    if (pluginManager != nullptr)
+        pluginManager->trigger("boiler:targetTemperature:change", "value", temperature);
     switch (mode) {
     case MODE_BREW:
     case MODE_GRIND:
@@ -1277,6 +1307,10 @@ void Controller::activate(bool ignoreWarnings) {
 // A UI declined the brew confirmation; every UI showing it dismisses.
 void Controller::cancelBrewConfirm() { pluginManager->trigger("controller:brew:confirm:cancel"); }
 
+void Controller::confirmLocalOta() { pluginManager->trigger("ota:local:confirm"); }
+
+void Controller::cancelLocalOtaConfirm() { pluginManager->trigger("ota:local:confirm:cancel"); }
+
 void Controller::deactivate() {
     std::vector<const char *> events;
     {
@@ -1414,7 +1448,9 @@ void Controller::setMode(int newMode) {
         waterValveActive = false;
         waterButtonPressed = false;
     }
-    Event modeEvent = pluginManager->trigger("controller:mode:change", "value", newMode);
+    Event modeEvent;
+    if (pluginManager != nullptr)
+        modeEvent = pluginManager->trigger("controller:mode:change", "value", newMode);
     const int previousMode = mode;
     mode = modeEvent.getInt("value");
     if (systemInfo.capabilities.dualBoiler) {
