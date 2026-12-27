@@ -1635,6 +1635,14 @@ msgstr "Dose sortie"
 msgid "Dose Out (g)"
 msgstr "Dose sortie (g)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double Tap Tare"
+msgstr "Tare par double tapotement"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double tap to tare"
+msgstr "Double tapotement pour tarer"
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Download Support Data"
 msgstr "Télécharger les données d'assistance"
@@ -5602,6 +5610,14 @@ msgstr "M"
 msgid "Tap a profile to select it."
 msgstr "Touchez un profil pour le sélectionner."
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap strength (g)"
+msgstr "Force du tapotement (g)"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap the Bluetooth scale twice to tare it. Ignored while a shot or grind is running."
+msgstr "Tapotez deux fois la balance Bluetooth pour la tarer. Ignoré pendant une extraction ou une mouture."
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tarer"
@@ -6017,6 +6033,10 @@ msgstr "Temps"
 msgid "Time (s)"
 msgstr "Temps (s)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Time between taps (ms)"
+msgstr "Temps entre tapotements (ms)"
+
 #: src/pages/ShotAnalyzer/utils/formatting.js
 msgid "Time Limit"
 msgstr "Limite de temps"
@@ -6120,6 +6140,10 @@ msgstr "Métrique de tendance"
 #: src/pages/Statistics/components/statisticsView/StatisticsDetailSection.jsx
 msgid "Trends"
 msgstr "Tendances"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Triple tap to control the scale timer"
+msgstr "Triple tapotement pour piloter le minuteur"
 
 #: src/app/ConnectionGate.jsx
 msgid "Try again"

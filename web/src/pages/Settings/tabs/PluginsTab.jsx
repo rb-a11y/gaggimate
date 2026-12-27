@@ -1,3 +1,4 @@
+import { DoubleTapTareCard } from '../DoubleTapTareCard.jsx';
 import { useLingui } from '@lingui/react/macro';
 import { machine } from '../../../services/ApiService.js';
 import { McpSection } from './McpSection.jsx';
@@ -33,6 +34,7 @@ export function PluginsTab({
       >
         {!machine.value.capabilities.headless && <McpSection disabled={settingsDisabled} />}
       </PluginCard>
+      <DoubleTapTareCard formData={formData} onChange={onChange} />
     </Section>
   );
 }

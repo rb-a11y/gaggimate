@@ -1635,6 +1635,14 @@ msgstr "出液量"
 msgid "Dose Out (g)"
 msgstr "出液量 (g)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double Tap Tare"
+msgstr "双击去皮"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double tap to tare"
+msgstr "双击去皮"
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Download Support Data"
 msgstr "下载支持数据"
@@ -5602,6 +5610,14 @@ msgstr "二"
 msgid "Tap a profile to select it."
 msgstr "点按曲线即可选择。"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap strength (g)"
+msgstr "敲击力度 (g)"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap the Bluetooth scale twice to tare it. Ignored while a shot or grind is running."
+msgstr "轻敲蓝牙秤两次即可去皮。萃取或研磨进行中会忽略。"
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "去皮"
@@ -6017,6 +6033,10 @@ msgstr "时间"
 msgid "Time (s)"
 msgstr "时间 (s)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Time between taps (ms)"
+msgstr "敲击间隔 (ms)"
+
 #: src/pages/ShotAnalyzer/utils/formatting.js
 msgid "Time Limit"
 msgstr "时间限制"
@@ -6120,6 +6140,10 @@ msgstr "趋势指标"
 #: src/pages/Statistics/components/statisticsView/StatisticsDetailSection.jsx
 msgid "Trends"
 msgstr "趋势"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Triple tap to control the scale timer"
+msgstr "三击控制秤的计时器"
 
 #: src/app/ConnectionGate.jsx
 msgid "Try again"

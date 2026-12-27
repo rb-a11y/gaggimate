@@ -705,6 +705,16 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) {
                 settings->setSmartDoseScale(request->arg("smartDoseScale"));
             if (request->hasArg("smartGrindActive"))
                 settings->setSmartGrindActive(parseBoolArg(request->arg("smartGrindActive")));
+            if (request->hasArg("doubleTapTareEnabled"))
+                settings->setDoubleTapTareEnabled(parseBoolArg(request->arg("doubleTapTareEnabled")));
+            if (request->hasArg("doubleTapTareActionEnabled"))
+                settings->setDoubleTapTareActionEnabled(parseBoolArg(request->arg("doubleTapTareActionEnabled")));
+            if (request->hasArg("tripleTapTimerEnabled"))
+                settings->setTripleTapTimerEnabled(parseBoolArg(request->arg("tripleTapTimerEnabled")));
+            if (request->hasArg("doubleTapPeakG"))
+                settings->setDoubleTapPeakG(constrain(request->arg("doubleTapPeakG").toInt(), 1, 500));
+            if (request->hasArg("doubleTapWindowMs"))
+                settings->setDoubleTapWindowMs(constrain(request->arg("doubleTapWindowMs").toInt(), 50, 2000));
             if (request->hasArg("smartGrindIp"))
                 settings->setSmartGrindIp(request->arg("smartGrindIp"));
             if (request->hasArg("smartGrindMode"))
@@ -919,6 +929,11 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) {
     doc["dosingCupWeight"] = settings.getDosingCupWeight();
     doc["smartGrindActive"] = settings.isSmartGrindActive();
     doc["smartGrindIp"] = settings.getSmartGrindIp();
+    doc["doubleTapTareEnabled"] = settings.isDoubleTapTareEnabled();
+    doc["doubleTapTareActionEnabled"] = settings.isDoubleTapTareActionEnabled();
+    doc["tripleTapTimerEnabled"] = settings.isTripleTapTimerEnabled();
+    doc["doubleTapPeakG"] = settings.getDoubleTapPeakG();
+    doc["doubleTapWindowMs"] = settings.getDoubleTapWindowMs();
     doc["smartGrindMode"] = settings.getSmartGrindMode();
     doc["mahlkonigActive"] = settings.isMahlkonigActive();
     doc["mahlkonigRecipeProfiles"] = settings.getMahlkonigRecipeProfiles();

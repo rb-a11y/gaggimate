@@ -18,6 +18,7 @@
 #include <display/plugins/AutoWakeupPlugin.h>
 #include <display/plugins/BoilerFillPlugin.h>
 #include <display/plugins/CleaningSchedulePlugin.h>
+#include <display/plugins/DoubleTapTarePlugin.h>
 #include <display/plugins/LedControlPlugin.h>
 #include <display/plugins/McpPlugin.h>
 #include <display/plugins/SetupWizardPlugin.h>
@@ -128,6 +129,7 @@ void Controller::setup() {
     pluginManager->registerPlugin(new AutoWakeupPlugin());
     pluginManager->registerPlugin(new CleaningSchedulePlugin());
     pluginManager->registerPlugin(new SetupWizardPlugin());
+    pluginManager->registerPlugin(new DoubleTapTarePlugin());
     pluginManager->setup(this);
 
     pluginManager->on("profiles:profile:save", [this](Event const &event) {

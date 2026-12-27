@@ -1635,6 +1635,14 @@ msgstr "Dose Out"
 msgid "Dose Out (g)"
 msgstr "Dose Out (g)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double Tap Tare"
+msgstr "Double Tap Tare"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double tap to tare"
+msgstr "Double tap to tare"
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Download Support Data"
 msgstr "Download Support Data"
@@ -5602,6 +5610,14 @@ msgstr "T"
 msgid "Tap a profile to select it."
 msgstr "Tap a profile to select it."
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap strength (g)"
+msgstr "Tap strength (g)"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap the Bluetooth scale twice to tare it. Ignored while a shot or grind is running."
+msgstr "Tap the Bluetooth scale twice to tare it. Ignored while a shot or grind is running."
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tare"
@@ -6017,6 +6033,10 @@ msgstr "Time"
 msgid "Time (s)"
 msgstr "Time (s)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Time between taps (ms)"
+msgstr "Time between taps (ms)"
+
 #: src/pages/ShotAnalyzer/utils/formatting.js
 msgid "Time Limit"
 msgstr "Time Limit"
@@ -6120,6 +6140,10 @@ msgstr "Trend metric"
 #: src/pages/Statistics/components/statisticsView/StatisticsDetailSection.jsx
 msgid "Trends"
 msgstr "Trends"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Triple tap to control the scale timer"
+msgstr "Triple tap to control the scale timer"
 
 #: src/app/ConnectionGate.jsx
 msgid "Try again"

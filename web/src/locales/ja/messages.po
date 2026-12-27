@@ -1635,6 +1635,14 @@ msgstr "抽出量"
 msgid "Dose Out (g)"
 msgstr "抽出量 (g)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double Tap Tare"
+msgstr "ダブルタップで風袋引き"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Double tap to tare"
+msgstr "ダブルタップで風袋引き"
+
 #: src/pages/Settings/tabs/SystemTab.jsx
 msgid "Download Support Data"
 msgstr "サポートデータをダウンロード"
@@ -5602,6 +5610,14 @@ msgstr "火"
 msgid "Tap a profile to select it."
 msgstr "プロファイルをタップすると選択できます。"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap strength (g)"
+msgstr "タップの強さ (g)"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Tap the Bluetooth scale twice to tare it. Ignored while a shot or grind is running."
+msgstr "Bluetoothスケールを2回タップすると風袋引きします。抽出中や挽いている間は無効です。"
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "風袋引き"
@@ -6017,6 +6033,10 @@ msgstr "時間"
 msgid "Time (s)"
 msgstr "時間 (s)"
 
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Time between taps (ms)"
+msgstr "タップの間隔 (ms)"
+
 #: src/pages/ShotAnalyzer/utils/formatting.js
 msgid "Time Limit"
 msgstr "時間制限"
@@ -6120,6 +6140,10 @@ msgstr "トレンドのメトリクス"
 #: src/pages/Statistics/components/statisticsView/StatisticsDetailSection.jsx
 msgid "Trends"
 msgstr "トレンド"
+
+#: src/pages/Settings/DoubleTapTareCard.jsx
+msgid "Triple tap to control the scale timer"
+msgstr "トリプルタップでスケールのタイマーを操作"
 
 #: src/app/ConnectionGate.jsx
 msgid "Try again"
