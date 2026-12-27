@@ -169,6 +169,10 @@ void AsyncWebSocketClient::text(AsyncWebSocketSharedBuffer buffer) {
 void AsyncWebSocketClient::text(const String &message) {
     sendWsFrame(_fd, WS_TEXT, (const uint8_t *)message.c_str(), message.length());
 }
+void AsyncWebSocketClient::close(uint16_t code) {
+    const uint8_t payload[] = {(uint8_t)(code >> 8), (uint8_t)code};
+    sendWsFrame(_fd, 0x8, payload, 2);
+}
 
 void AsyncWebSocket::text(uint32_t id, const String &message) {
     for (auto *c : _clients)
@@ -514,6 +518,7 @@ bool AsyncWebServer::handleHttp(Conn &c) {
     AsyncWebServerRequest req(c.fd, this);
     req._url = String(path.c_str());
     req._body = body;
+    req._headers = headers;
     req._method = method == "POST" ? HTTP_POST : method == "PUT" ? HTTP_PUT : method == "DELETE" ? HTTP_DELETE : HTTP_GET;
     auto parseArgs = [&](const std::string &s) {
         size_t i = 0;

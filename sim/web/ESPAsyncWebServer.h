@@ -7,6 +7,7 @@
 #include "FS.h"
 #include "Print.h"
 #include "WString.h"
+#include <cctype>
 #include <cstdint>
 #include <functional>
 #include <map>
@@ -81,6 +82,12 @@ class AsyncWebServerRequest {
         return it == _args.end() ? String() : String(it->second.c_str());
     }
     String arg(const String &name) const { return arg(name.c_str()); }
+    bool hasHeader(const char *name) const { return _headers.count(lower(name)) > 0; }
+    String header(const char *name) const {
+        auto it = _headers.find(lower(name));
+        return it == _headers.end() ? String() : String(it->second.c_str());
+    }
+    String host() const { return header("Host"); }
 
     AsyncWebServerResponse *beginResponse(int code, const String &contentType, const uint8_t *content, size_t len);
     AsyncWebServerResponse *beginResponse(const String &contentType, size_t len, AwsResponseFiller callback);
@@ -96,8 +103,16 @@ class AsyncWebServerRequest {
     int _method = HTTP_GET;
     std::map<std::string, std::string> _args;
     std::string _body;
+    std::map<std::string, std::string> _headers; // lowercased keys
     int _fd;
     AsyncWebServer *_server;
+
+  private:
+    static std::string lower(std::string s) {
+        for (auto &c : s)
+            c = tolower((unsigned char)c);
+        return s;
+    }
 };
 
 using ArRequestHandlerFunction = std::function<void(AsyncWebServerRequest *)>;
@@ -116,6 +131,7 @@ class AsyncWebSocketClient {
     void setCloseClientOnQueueFull(bool) {}
     void text(AsyncWebSocketSharedBuffer buffer);
     void text(const String &message);
+    void close(uint16_t code);
 
   private:
     uint32_t _id;
