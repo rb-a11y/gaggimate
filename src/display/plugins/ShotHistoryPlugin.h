@@ -8,6 +8,7 @@
 #include <display/core/utils.h>
 #include <display/models/shot_log_format.h>
 #include <mutex>
+#include <optional>
 
 constexpr size_t SHOT_HISTORY_INTERVAL = 100;
 constexpr size_t MIN_FREE_SPACE_BYTES = 500 * 1024;         // 500 KB reserved free space
@@ -30,8 +31,13 @@ class ShotHistoryPlugin : public Plugin {
 
     // Index management methods
     bool appendToIndex(const ShotIndexEntry &entry);
-    void updateIndexMetadata(uint32_t shotId, uint8_t rating, uint16_t volume);
-    void markIndexDeleted(uint32_t shotId);
+    File openShotLog(uint32_t id) const;
+    std::mutex &getNotesLock() { return notesMutex; }
+    // Caller holds getNotesLock() across the entire read or read-modify-write operation.
+    bool readNotesSnapshot(uint32_t id, JsonDocument &notes);
+    bool saveIndexedNotes(uint32_t id, const JsonDocument &notes, bool markUnrated = true);
+    bool markIndexDeleted(uint32_t shotId);
+    bool deleteShot(uint32_t shotId);
     // Removes every shot log and notes file under /h and resets the index; false when anything could not be removed
     bool deleteAllHistory(size_t &deleted);
     // Runs deleteAllHistory on its own task and reports via evt:history-delete-all; returns an error text when refused
@@ -45,20 +51,22 @@ class ShotHistoryPlugin : public Plugin {
 
     // Read up to maxCount most recent non-deleted index entries, newest first.
     // Returns the number of entries written to outEntries.
-    size_t readRecentEntries(ShotIndexEntry *outEntries, size_t maxCount);
+    size_t readRecentEntries(ShotIndexEntry *outEntries, size_t maxCount, size_t offset = 0,
+                             std::optional<uint32_t> id = std::nullopt);
 
   private:
     // The recorder, web requests and the rebuild task all rewrite index.bin.
     std::recursive_mutex indexMutex;
 
     // Index helper functions
+    template <typename Update> bool updateLiveEntries(uint32_t shotId, bool allowMissing, Update update);
     bool readIndexHeader(File &indexFile, ShotIndexHeader &header);
     int findEntryPosition(File &indexFile, const ShotIndexHeader &header, uint32_t shotId);
-    bool readEntryAtPosition(File &indexFile, size_t position, ShotIndexEntry &entry);
-    bool writeEntryAtPosition(File &indexFile, size_t position, const ShotIndexEntry &entry);
-    void saveNotes(const String &id, const JsonDocument &notes);
-    void loadNotes(const String &id, JsonDocument &notes);
-    String resolveNotesPath(uint32_t id);
+    bool appendWithNotes(ShotIndexEntry &entry, std::optional<float> completedDose = std::nullopt);
+    // MCP patches and recorder finalization span multiple file and index operations.
+    std::mutex notesMutex;
+    std::optional<uint32_t> pendingEntry;
+
     void startRecording();
 
     uint16_t getSystemInfo(); // Helper to pack system state bits
@@ -71,7 +79,7 @@ class ShotHistoryPlugin : public Plugin {
     size_t getFreeSpace();
 
     float selectWeightFlow() const;
-    void recordPhaseTransition(uint8_t phaseNumber, uint16_t sampleIndex,
+    void recordPhaseTransition(uint8_t phaseNumber, const String &phaseName, uint16_t sampleIndex,
                                uint8_t reason); // Helper for phase transitions
 
     Controller *controller = nullptr;
@@ -103,6 +111,7 @@ class ShotHistoryPlugin : public Plugin {
     unsigned long lastScaleFlowTime = 0; // millis() of the last native flow update
     float currentPuckResistance = 0.0f;
     float maxRecordedWeight = 0.0f;
+    String currentProfileId;
     String currentProfileName;
 
     // Phase transition tracking (v5+)
