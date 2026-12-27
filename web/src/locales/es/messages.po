@@ -384,6 +384,10 @@ msgstr "Aplicando y esperando al controlador…"
 msgid "Are you sure you want to delete \"{itemName}\"?"
 msgstr "¿Seguro que quieres eliminar \"{itemName}\"?"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Asked for when opening this page, with username \"gaggimate\". Leave empty for no password. The phone app cannot connect while one is set."
+msgstr "Se pide al abrir esta página, con el usuario \"gaggimate\". Déjalo vacío para no usar contraseña. La aplicación móvil no puede conectarse mientras haya una."
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "At how many bars should the pump assist stop. This makes it so the pump will only run when steam is flowing."
 msgstr "A cuántos bar debe detenerse la asistencia de la bomba. Así la bomba solo funciona cuando sale vapor."
@@ -6482,6 +6486,10 @@ msgstr "Débil"
 msgctxt "shot source: browser storage"
 msgid "WEB"
 msgstr "WEB"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Web Password"
+msgstr "Contraseña web"
 
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Web Settings"

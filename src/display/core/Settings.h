@@ -241,6 +241,7 @@ class Settings {
     String getWifiSsid() const { return wifiSsid.get(); }
     String getWifiPassword() const { return wifiPassword.get(); }
     String getWifiApPassword() const { return wifiApPassword.get(); }
+    String getWebPassword() const { return webPassword.get(); }
     String getMdnsName() const { return mdnsName.get(); }
     bool isHomekit() const { return homekit.get(); }
     bool isVolumetricTarget() const { return volumetricTarget.get(); }
@@ -407,6 +408,7 @@ class Settings {
     void setWifiSsid(const String &wifiSsid);
     void setWifiPassword(const String &wifiPassword);
     void setWifiApPassword(const String &wifiApPassword);
+    void setWebPassword(const String &password) { webPassword.set(password); }
     void setMdnsName(const String &mdnsName);
     void setHomekit(bool homekit);
     void setVolumetricTarget(bool volumetric_target);
@@ -545,6 +547,7 @@ class Settings {
     Property<String> wifiSsid{registry, "ws", ""};
     Property<String> wifiPassword{registry, "wp", ""};
     Property<String> wifiApPassword{registry, "wap", ""}; // empty until generated on first start
+    Property<String> webPassword{registry, "webpw", ""};        // empty = no login
     Property<String> mdnsName{registry, "mn", DEFAULT_MDNS_NAME};
     Property<String> savedScale{registry, "ssc", ""};
     Property<String> savedScaleName{registry, "sscn", ""}; // advertised BLE name, shown while the scale is out of range

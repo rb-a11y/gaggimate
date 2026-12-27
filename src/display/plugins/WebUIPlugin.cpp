@@ -164,14 +164,44 @@ static bool originAllowed(AsyncWebServerRequest *request) {
     return isOriginAllowed(request->header("Origin").c_str(), request->host().c_str());
 }
 
+#ifndef GAGGIMATE_SIM
+#include <MD5Builder.h>
+
+// Safari does not send the login on WebSocket requests, so a successful login also sets this cookie.
+static String sessionCookie(const String &password) {
+    MD5Builder md5;
+    md5.begin();
+    md5.add(WiFi.macAddress() + ":" + password);
+    md5.calculate();
+    return "gm=" + md5.toString();
+}
+
+static bool loggedIn(AsyncWebServerRequest *request, const String &password) {
+    // Anyone on the machine's own hotspot already has its password; this is the way back in if the web one is forgotten.
+    if (password.isEmpty() || request->client()->localIP() == WiFi.softAPIP())
+        return true;
+    return hasCookie(request->header("Cookie").c_str(), sessionCookie(password).c_str()) ||
+           request->authenticate("gaggimate", password.c_str());
+}
+#endif
+
 void WebUIPlugin::setupServer() {
 #ifndef GAGGIMATE_SIM // the simulator's web server shim has no middleware
     // Runs before every handler, including the WebSocket upgrade.
-    server.addMiddleware([](AsyncWebServerRequest *request, ArMiddlewareNext next) {
-        if (originAllowed(request))
-            next();
-        else
+    server.addMiddleware([this](AsyncWebServerRequest *request, ArMiddlewareNext next) {
+        if (!originAllowed(request)) {
             request->send(403, "text/plain", "Cross-origin request refused");
+            return;
+        }
+        const String password = controller->getSettings().getWebPassword();
+        if (!loggedIn(request, password)) {
+            request->requestAuthentication(AsyncAuthType::AUTH_BASIC, "GaggiMate");
+            return;
+        }
+        next();
+        if (!password.isEmpty() && request->getResponse() != nullptr)
+            request->getResponse()->addHeader("Set-Cookie",
+                                              sessionCookie(password) + "; Path=/; Max-Age=2592000; HttpOnly; SameSite=Strict");
     });
 #endif
     server.on("/connecttest.txt", [](AsyncWebServerRequest *request) {
@@ -565,6 +595,8 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
                 settings->setWifiPassword(request->arg("wifiPassword"));
             if (request->hasArg("apPassword") && request->arg("apPassword").length() >= WIFI_AP_PASSWORD_MIN_LENGTH)
                 settings->setWifiApPassword(request->arg("apPassword"));
+            if (request->hasArg("webPassword") && request->arg("webPassword") != "---unchanged---")
+                settings->setWebPassword(request->arg("webPassword"));
             if (request->hasArg("setupStep"))
                 settings->setSetupStep(request->arg("setupStep"));
             if (request->hasArg("setupDone"))
@@ -782,6 +814,7 @@ void WebUIPlugin::handleSettings(AsyncWebServerRequest *request) const {
     doc["wifiSsid"] = settings.getWifiSsid();
     doc["wifiPassword"] = apMode ? "---unchanged---" : settings.getWifiPassword();
     doc["apPassword"] = settings.getWifiApPassword();
+    doc["webPassword"] = settings.getWebPassword().isEmpty() ? "" : "---unchanged---";
     doc["mdnsName"] = settings.getMdnsName();
     doc["temperatureOffset"] = String(settings.getTemperatureOffset());
     doc["pressureOffset"] = String(settings.getPressureOffset());
@@ -1023,7 +1056,8 @@ void WebUIPlugin::handleProfileImageBody(AsyncWebServerRequest *request, uint8_t
     if (request->method() != HTTP_POST)
         return;
 #ifndef GAGGIMATE_SIM
-    if (!originAllowed(request)) // body chunks arrive before the middleware runs
+    // Body chunks arrive before the middleware runs.
+    if (!originAllowed(request) || !loggedIn(request, controller->getSettings().getWebPassword()))
         return;
 #endif
     const String id = request->arg("id");

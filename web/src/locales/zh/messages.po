@@ -384,6 +384,10 @@ msgstr "正在应用并等待控制器…"
 msgid "Are you sure you want to delete \"{itemName}\"?"
 msgstr "确定要删除“{itemName}”吗？"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Asked for when opening this page, with username \"gaggimate\". Leave empty for no password. The phone app cannot connect while one is set."
+msgstr "打开此页面时需输入，用户名为“gaggimate”。留空则不设密码。设置密码后手机应用无法连接。"
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "At how many bars should the pump assist stop. This makes it so the pump will only run when steam is flowing."
 msgstr "泵辅助在多少 bar 时停止。这样泵只会在蒸汽流出时运行。"
@@ -6482,6 +6486,10 @@ msgstr "弱"
 msgctxt "shot source: browser storage"
 msgid "WEB"
 msgstr "WEB"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Web Password"
+msgstr "网页密码"
 
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Web Settings"

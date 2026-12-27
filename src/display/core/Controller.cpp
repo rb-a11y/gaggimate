@@ -1013,19 +1013,15 @@ void Controller::lowerTemp() {
     setTargetTemp(temp);
 }
 
-void Controller::raiseSteamTemp() {
-    float temp = getTargetSteamTemp();
-    temp = constrain(temp + 1.0f, MIN_TEMP, MAX_TEMP);
+void Controller::setTargetSteamTemp(float temperature) {
+    const float temp = constrain(temperature, MIN_TEMP, MAX_TEMP);
     settings.setTargetSteamTemp(static_cast<int>(temp));
     pluginManager->trigger("boiler:targetSteamTemperature:change", "value", temp);
 }
 
-void Controller::lowerSteamTemp() {
-    float temp = getTargetSteamTemp();
-    temp = constrain(temp - 1.0f, MIN_TEMP, MAX_TEMP);
-    settings.setTargetSteamTemp(static_cast<int>(temp));
-    pluginManager->trigger("boiler:targetSteamTemperature:change", "value", temp);
-}
+void Controller::raiseSteamTemp() { setTargetSteamTemp(getTargetSteamTemp() + 1.0f); }
+
+void Controller::lowerSteamTemp() { setTargetSteamTemp(getTargetSteamTemp() - 1.0f); }
 
 void Controller::raiseBrewTarget() {
     if (isVolumetricAvailable() && profileManager->getSelectedProfile().isVolumetric()) {

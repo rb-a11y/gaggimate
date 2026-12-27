@@ -92,6 +92,8 @@ export function GeneralTab({
   setShowWifiPassword,
   showApPassword,
   setShowApPassword,
+  showWebPassword,
+  setShowWebPassword,
 }) {
   // Snap legacy free-form values onto the 5 s steps the slider offers.
   const { t } = useLingui();
@@ -439,6 +441,23 @@ export function GeneralTab({
               onChange={onChange('apPassword')}
               shown={showApPassword}
               setShown={setShowApPassword}
+            />
+          </SettingsFormField>
+          <SettingsFormField
+            label={t`Web Password`}
+            htmlFor='webPassword'
+            helpText={t`Asked for when opening this page, with username "gaggimate". Leave empty for no password. The phone app cannot connect while one is set.`}
+            noMargin
+          >
+            <PasswordField
+              id='webPassword'
+              label={t`Web Password`}
+              maxLength={63}
+              value={formData.webPassword}
+              onChange={onChange('webPassword')}
+              onFocus={e => e.target.select()}
+              shown={showWebPassword}
+              setShown={setShowWebPassword}
             />
           </SettingsFormField>
           <SettingsFormField label={t`Hostname`} htmlFor='mdnsName' noMargin>

@@ -2936,7 +2936,14 @@
                               "eventHandlers": [
                                 {
                                   "objID": "9430c625-251c-418d-f659-a3c21b95a333",
-                                  "eventName": "CLICKED",
+                                  "eventName": "SHORT_CLICKED",
+                                  "handlerType": "action",
+                                  "action": "onBrewTempLower",
+                                  "userData": 0
+                                },
+                                {
+                                  "objID": "303466c3-f55c-46d1-9ea4-17905cd255ee",
+                                  "eventName": "LONG_PRESSED_REPEAT",
                                   "handlerType": "action",
                                   "action": "onBrewTempLower",
                                   "userData": 0
@@ -2995,7 +3002,14 @@
                               "eventHandlers": [
                                 {
                                   "objID": "290a97ab-be91-4d07-ec1d-52caabdef19e",
-                                  "eventName": "CLICKED",
+                                  "eventName": "SHORT_CLICKED",
+                                  "handlerType": "action",
+                                  "action": "onBrewTempRaise",
+                                  "userData": 0
+                                },
+                                {
+                                  "objID": "e7dfad7f-8266-44d4-9937-cb9c25fe8632",
+                                  "eventName": "LONG_PRESSED_REPEAT",
                                   "handlerType": "action",
                                   "action": "onBrewTempRaise",
                                   "userData": 0
@@ -3265,7 +3279,14 @@
                               "eventHandlers": [
                                 {
                                   "objID": "dd3af5c6-5111-44b5-e48d-bffc8ea763ab",
-                                  "eventName": "CLICKED",
+                                  "eventName": "SHORT_CLICKED",
+                                  "handlerType": "action",
+                                  "action": "onBrewTimeRaise",
+                                  "userData": 0
+                                },
+                                {
+                                  "objID": "a2c0ba03-be5c-494d-9b72-46d2b1780aed",
+                                  "eventName": "LONG_PRESSED_REPEAT",
                                   "handlerType": "action",
                                   "action": "onBrewTimeRaise",
                                   "userData": 0
@@ -3324,7 +3345,14 @@
                               "eventHandlers": [
                                 {
                                   "objID": "98e7bcb2-42c2-49d3-ea8a-d3533be77473",
-                                  "eventName": "CLICKED",
+                                  "eventName": "SHORT_CLICKED",
+                                  "handlerType": "action",
+                                  "action": "onBrewTimeLower",
+                                  "userData": 0
+                                },
+                                {
+                                  "objID": "ab108f59-5912-42f8-a629-14a00ff5235d",
+                                  "eventName": "LONG_PRESSED_REPEAT",
                                   "handlerType": "action",
                                   "action": "onBrewTimeLower",
                                   "userData": 0
@@ -3539,7 +3567,14 @@
                               "eventHandlers": [
                                 {
                                   "objID": "d32ae398-5a75-421b-dabc-725bc1e8629b",
-                                  "eventName": "CLICKED",
+                                  "eventName": "SHORT_CLICKED",
+                                  "handlerType": "action",
+                                  "action": "onBrewTimeRaise",
+                                  "userData": 0
+                                },
+                                {
+                                  "objID": "07b7c772-c252-4d1a-b3d3-7bf95ef28679",
+                                  "eventName": "LONG_PRESSED_REPEAT",
                                   "handlerType": "action",
                                   "action": "onBrewTimeRaise",
                                   "userData": 0
@@ -3598,7 +3633,14 @@
                               "eventHandlers": [
                                 {
                                   "objID": "18217be4-2acd-4f69-eaf1-875cadecb91e",
-                                  "eventName": "CLICKED",
+                                  "eventName": "SHORT_CLICKED",
+                                  "handlerType": "action",
+                                  "action": "onBrewTimeLower",
+                                  "userData": 0
+                                },
+                                {
+                                  "objID": "59b4ce45-ad81-4894-8fa5-4d12e53a0274",
+                                  "eventName": "LONG_PRESSED_REPEAT",
                                   "handlerType": "action",
                                   "action": "onBrewTimeLower",
                                   "userData": 0
@@ -7472,7 +7514,14 @@
                       "eventHandlers": [
                         {
                           "objID": "99985a79-dc7f-4b88-de62-cb246f0d77c9",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onSteamTempLower",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "ecfc25d7-636d-4a4f-a61e-8216df4e91d5",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onSteamTempLower",
                           "userData": 0
@@ -7533,7 +7582,14 @@
                       "eventHandlers": [
                         {
                           "objID": "d0b8c082-a26b-4d5a-cef0-22266b0bd243",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onSteamTempRaise",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "a87b5458-a716-4caa-affd-d5fabcd9a22d",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onSteamTempRaise",
                           "userData": 0
@@ -7958,7 +8014,14 @@
                       "eventHandlers": [
                         {
                           "objID": "5acd169b-47f5-4b9c-c2ee-8530810394eb",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onSteamTempLower",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "b35b31d0-3392-4e57-977e-0e0a39144a75",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onSteamTempLower",
                           "userData": 0
@@ -8131,7 +8194,14 @@
                       "eventHandlers": [
                         {
                           "objID": "b117f69f-5422-45a7-8bb7-2c8bd9c8d4c2",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onSteamTempRaise",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "cc839e1b-3b55-432f-af94-77aeb3a241a2",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onSteamTempRaise",
                           "userData": 0
@@ -8903,7 +8973,14 @@
                       "eventHandlers": [
                         {
                           "objID": "bcd35a9d-cf10-415f-fff1-998ea42fd779",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onGrindTimeLower",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "10aeef27-6f0d-4d52-9016-0c6f9b1e973d",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onGrindTimeLower",
                           "userData": 0
@@ -8963,7 +9040,14 @@
                       "eventHandlers": [
                         {
                           "objID": "cfa9ffc2-9af8-4390-bfef-5db8e050d691",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onGrindTimeRaise",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "c3fb60a6-ed4d-4d4a-a32a-3926476f73dc",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onGrindTimeRaise",
                           "userData": 0
@@ -9185,7 +9269,14 @@
                       "eventHandlers": [
                         {
                           "objID": "f9c50aa5-dbda-42cd-ba69-084c1db24da2",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onGrindTimeLower",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "ebfed160-5d02-4734-a0c6-a46452e68afe",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onGrindTimeLower",
                           "userData": 0
@@ -9245,7 +9336,14 @@
                       "eventHandlers": [
                         {
                           "objID": "292b94bd-7464-4f47-b8e0-c8c066bbebdb",
-                          "eventName": "CLICKED",
+                          "eventName": "SHORT_CLICKED",
+                          "handlerType": "action",
+                          "action": "onGrindTimeRaise",
+                          "userData": 0
+                        },
+                        {
+                          "objID": "e2c6b7bb-46e1-427a-a639-1ad673821431",
+                          "eventName": "LONG_PRESSED_REPEAT",
                           "handlerType": "action",
                           "action": "onGrindTimeRaise",
                           "userData": 0

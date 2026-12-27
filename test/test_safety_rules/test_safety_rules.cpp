@@ -1,4 +1,5 @@
 // Grind-by-weight time limit, loose temperature sensor detection and the web Origin check.
+#include <display/util/GaugeTouch.h>
 #include <unity.h>
 
 static unsigned long fakeMillis = 0;
@@ -57,8 +58,29 @@ void test_origin_check() {
     TEST_ASSERT_FALSE(isOriginAllowed("null", "gaggimate.local"));
 }
 
+void test_gauge_touch_maps_arc_to_value() {
+    int value;
+    // Half dial on the left: 120 to 240 degrees.
+    TEST_ASSERT_TRUE(gaugeValueAt(-200, 0, 120, 120, 0, 160, value));
+    TEST_ASSERT_EQUAL(80, value);
+    TEST_ASSERT_FALSE(gaugeValueAt(0, -200, 120, 120, 0, 160, value));
+    TEST_ASSERT_EQUAL(160, value); // dragged past the top
+    TEST_ASSERT_FALSE(gaugeValueAt(0, 200, 120, 120, 0, 160, value));
+    TEST_ASSERT_EQUAL(0, value); // dragged past the bottom
+}
+
+void test_session_cookie_must_match_exactly() {
+    TEST_ASSERT_TRUE(hasCookie("gm=abc", "gm=abc"));
+    TEST_ASSERT_TRUE(hasCookie("a=1; gm=abc; b=2", "gm=abc"));
+    TEST_ASSERT_FALSE(hasCookie("gm=abcd", "gm=abc"));
+    TEST_ASSERT_FALSE(hasCookie("xgm=abc", "gm=abc"));
+    TEST_ASSERT_FALSE(hasCookie("", "gm=abc"));
+}
+
 int main() {
     UNITY_BEGIN();
+    RUN_TEST(test_gauge_touch_maps_arc_to_value);
+    RUN_TEST(test_session_cookie_must_match_exactly);
     RUN_TEST(test_grind_stops_when_scale_goes_quiet);
     RUN_TEST(test_flat_cold_reading_trips);
     RUN_TEST(test_healthy_heating_and_waiting_do_not_trip);

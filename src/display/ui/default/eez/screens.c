@@ -468,7 +468,7 @@ static void event_handler_cb_brew_screen_down_temp_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_brew_temp_lower(e);
     }
@@ -479,7 +479,7 @@ static void event_handler_cb_brew_screen_up_temp_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_brew_temp_raise(e);
     }
@@ -490,7 +490,7 @@ static void event_handler_cb_brew_screen_up_duration_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_brew_time_raise(e);
     }
@@ -501,7 +501,7 @@ static void event_handler_cb_brew_screen_down_duration_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_brew_time_lower(e);
     }
@@ -512,7 +512,7 @@ static void event_handler_cb_brew_screen_up_weight_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_brew_time_raise(e);
     }
@@ -523,7 +523,7 @@ static void event_handler_cb_brew_screen_down_weight_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_brew_time_lower(e);
     }
@@ -762,7 +762,7 @@ static void event_handler_cb_steam_screen_steam_down_temp_button(lv_event_t *e) 
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_steam_temp_lower(e);
     }
@@ -773,7 +773,7 @@ static void event_handler_cb_steam_screen_steam_up_temp_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_steam_temp_raise(e);
     }
@@ -817,7 +817,7 @@ static void event_handler_cb_water_screen_water_down_temp_button(lv_event_t *e) 
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_steam_temp_lower(e);
     }
@@ -828,7 +828,7 @@ static void event_handler_cb_water_screen_water_up_temp_button(lv_event_t *e) {
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_steam_temp_raise(e);
     }
@@ -940,7 +940,7 @@ static void event_handler_cb_grind_screen_grind_down_weight_button(lv_event_t *e
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_grind_time_lower(e);
     }
@@ -951,7 +951,7 @@ static void event_handler_cb_grind_screen_grind_up_weight_button(lv_event_t *e) 
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_grind_time_raise(e);
     }
@@ -962,7 +962,7 @@ static void event_handler_cb_grind_screen_grind_down_duration_button(lv_event_t 
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_grind_time_lower(e);
     }
@@ -973,7 +973,7 @@ static void event_handler_cb_grind_screen_grind_up_duration_button(lv_event_t *e
     void *flowState = lv_event_get_user_data(e);
     (void)flowState;
 
-    if (event == LV_EVENT_CLICKED) {
+    if (event == LV_EVENT_SHORT_CLICKED || event == LV_EVENT_LONG_PRESSED_REPEAT) {
         e->user_data = (void *)0;
         action_on_grind_time_raise(e);
     }

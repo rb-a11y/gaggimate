@@ -246,6 +246,7 @@ export function Settings() {
   const [currentTheme, setCurrentTheme] = useState('light');
   const [showWifiPassword, setShowWifiPassword] = useState(false);
   const [showApPassword, setShowApPassword] = useState(false);
+  const [showWebPassword, setShowWebPassword] = useState(false);
   const [autowakeupSchedules, setAutoWakeupSchedules] = useState([
     { time: '07:00', days: [true, true, true, true, true, true, true] },
   ]);
@@ -645,6 +646,8 @@ export function Settings() {
               setShowWifiPassword={setShowWifiPassword}
               showApPassword={showApPassword}
               setShowApPassword={setShowApPassword}
+              showWebPassword={showWebPassword}
+              setShowWebPassword={setShowWebPassword}
             />
           ))}
         {tab === 'machine' &&

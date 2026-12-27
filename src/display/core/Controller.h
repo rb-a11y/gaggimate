@@ -120,6 +120,7 @@ class Controller {
     bool isWaterValveActive() const { return waterValveActive; }
     bool isSteamControlsAvailable() const { return systemInfo.capabilities.dualBoiler; }
     bool isSteamHeaterActive() const { return systemInfo.capabilities.dualBoiler ? steamHeaterActive : mode != MODE_STANDBY; }
+    void setTargetSteamTemp(float temperature);
     void raiseSteamTemp();
     void lowerSteamTemp();
     void raiseBrewTarget();

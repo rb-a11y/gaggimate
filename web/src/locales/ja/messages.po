@@ -384,6 +384,10 @@ msgstr "適用してコントローラーを待機中…"
 msgid "Are you sure you want to delete \"{itemName}\"?"
 msgstr "「{itemName}」を削除してもよろしいですか？"
 
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Asked for when opening this page, with username \"gaggimate\". Leave empty for no password. The phone app cannot connect while one is set."
+msgstr "このページを開くときに、ユーザー名「gaggimate」とともに入力します。空欄ならパスワードなし。設定中はスマホアプリを接続できません。"
+
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "At how many bars should the pump assist stop. This makes it so the pump will only run when steam is flowing."
 msgstr "ポンプアシストを停止する圧力（bar）。スチームが出ているときだけポンプが動作するようになります。"
@@ -6482,6 +6486,10 @@ msgstr "弱"
 msgctxt "shot source: browser storage"
 msgid "WEB"
 msgstr "WEB"
+
+#: src/pages/Settings/tabs/GeneralTab.jsx
+msgid "Web Password"
+msgstr "Webパスワード"
 
 #: src/pages/Settings/tabs/GeneralTab.jsx
 msgid "Web Settings"

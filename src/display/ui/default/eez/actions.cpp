@@ -6,6 +6,7 @@
 #include <display/main.h>
 #include <display/plugins/BLEScalePlugin.h>
 #include <display/plugins/SmartDosePlugin.h>
+#include <display/util/GaugeTouch.h>
 
 void action_on_wakeup(lv_event_t *e) {
     if (!controller.getClientController()->isConnected() || controller.getSystemInfo().protocolMismatch ||
@@ -289,7 +290,64 @@ static void suppressMeterTicks(lv_obj_t *obj) {
     }
 }
 
+// Press or drag on the temperature arc to set the target, on the screens that have temperature buttons.
+static void onTempGaugeTouch(lv_event_t *e) {
+    const lv_event_code_t code = lv_event_get_code(e);
+    if (code != LV_EVENT_HIT_TEST && code != LV_EVENT_PRESSING) {
+        return;
+    }
+    lv_obj_t *obj = lv_event_get_target(e);
+    auto *scale = static_cast<lv_meter_scale_t *>(_lv_ll_get_head(&reinterpret_cast<lv_meter_t *>(obj)->scale_ll));
+    lv_area_t area;
+    lv_obj_get_coords(obj, &area);
+    const int cx = (area.x1 + area.x2) / 2;
+    const int cy = (area.y1 + area.y2) / 2;
+    int value;
+
+    if (code == LV_EVENT_HIT_TEST) {
+        auto *info = static_cast<lv_hit_test_info_t *>(lv_event_get_param(e));
+        const int dx = info->point->x - cx;
+        const int dy = info->point->y - cy;
+        // Only the outer ring takes touches; everything inside it stays usable.
+        info->res = dx * dx + dy * dy >= 190 * 190 &&
+                    gaugeValueAt(dx, dy, scale->rotation, scale->angle_range, scale->min, scale->max, value);
+        return;
+    }
+
+    lv_point_t point;
+    lv_indev_get_point(lv_indev_get_act(), &point);
+    gaugeValueAt(point.x - cx, point.y - cy, scale->rotation, scale->angle_range, scale->min, scale->max, value);
+    const bool steam = lv_obj_get_screen(obj) != objects.brew_screen && controller.getSystemInfo().capabilities.dualBoiler;
+    if (value == static_cast<int>(steam ? controller.getTargetSteamTemp() : controller.getTargetTemp())) {
+        return;
+    }
+    if (lv_obj_get_screen(obj) == objects.brew_screen) {
+        controller.getUI()->markProfileDirty();
+    }
+    if (steam) {
+        controller.setTargetSteamTemp(value);
+    } else {
+        controller.setTargetTemp(value);
+    }
+}
+
+static void enableTempGaugeTouch(lv_obj_t *obj) {
+    if (obj == nullptr || lv_obj_has_flag(obj, LV_OBJ_FLAG_ADV_HITTEST)) {
+        return;
+    }
+    lv_obj_add_flag(obj, LV_OBJ_FLAG_CLICKABLE | LV_OBJ_FLAG_ADV_HITTEST);
+    // A drag on the arc must not turn into a swipe or a scroll.
+    lv_obj_clear_flag(obj, LV_OBJ_FLAG_GESTURE_BUBBLE | LV_OBJ_FLAG_SCROLL_CHAIN);
+    lv_obj_add_event_cb(obj, onTempGaugeTouch, LV_EVENT_ALL, nullptr);
+}
+
 void action_on_screen_load(lv_event_t *e) {
+    enableTempGaugeTouch(objects.brew_dials__temp_gauge);
+    enableTempGaugeTouch(objects.brew_dials__temp_gauge_full);
+    enableTempGaugeTouch(objects.steam_dials__temp_gauge);
+    enableTempGaugeTouch(objects.steam_dials__temp_gauge_full);
+    enableTempGaugeTouch(objects.water_dials__temp_gauge);
+    enableTempGaugeTouch(objects.water_dials__temp_gauge_full);
     suppressMeterTicks(lv_event_get_target(e));
     applyClickArea(objects.select_profile_1, 30);
     applyClickArea(objects.previous_profile_1, 30);

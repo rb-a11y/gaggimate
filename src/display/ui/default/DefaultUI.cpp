@@ -189,6 +189,90 @@ DefaultUI::DefaultUI(Controller *controller, Driver *driver, PluginManager *plug
     xTaskCreatePinnedToCore(loopTask, "DefaultUI::loop", configMINIMAL_STACK_SIZE * 6, this, 1, &taskHandle, 1);
 }
 
+// Full-screen analog clock behind the standby screen.
+static lv_obj_t *standbyClock = nullptr;
+
+static void drawStandbyClock(lv_event_t *e) {
+    struct tm now;
+    if (!getLocalTime(&now, 0))
+        return;
+    lv_draw_ctx_t *ctx = lv_event_get_draw_ctx(e);
+    lv_area_t area;
+    lv_obj_get_coords(lv_event_get_target(e), &area);
+    const int cx = (area.x1 + area.x2) / 2;
+    const int cy = (area.y1 + area.y2) / 2;
+
+    lv_draw_line_dsc_t line;
+    lv_draw_line_dsc_init(&line);
+    line.color = lv_obj_get_style_text_color(objects.time, LV_PART_MAIN); // follows the theme
+    line.round_start = 1;
+    line.round_end = 1;
+
+    // degrees clockwise from 12 o'clock
+    auto draw = [&](float degrees, int from, int to, int width) {
+        const float rad = (degrees - 90.0f) * 0.0174533f;
+        const float x = cosf(rad);
+        const float y = sinf(rad);
+        const lv_point_t a = {static_cast<lv_coord_t>(cx + x * from), static_cast<lv_coord_t>(cy + y * from)};
+        const lv_point_t b = {static_cast<lv_coord_t>(cx + x * to), static_cast<lv_coord_t>(cy + y * to)};
+        line.width = width;
+        lv_draw_line(ctx, &line, &a, &b);
+    };
+    for (int hour = 0; hour < 12; hour++)
+        draw(hour * 30.0f, hour % 3 == 0 ? 216 : 226, 236, hour % 3 == 0 ? 6 : 3);
+
+    lv_draw_label_dsc_t label;
+    lv_draw_label_dsc_init(&label);
+    label.color = line.color;
+    label.font = &lv_font_montserrat_34;
+    label.align = LV_TEXT_ALIGN_CENTER;
+    for (int hour = 1; hour <= 12; hour++) {
+        const float rad = (hour * 30.0f - 90.0f) * 0.0174533f;
+        const lv_coord_t x = cx + lroundf(cosf(rad) * 185);
+        const lv_coord_t y = cy + lroundf(sinf(rad) * 185);
+        const lv_area_t box = {static_cast<lv_coord_t>(x - 30), static_cast<lv_coord_t>(y - 19), static_cast<lv_coord_t>(x + 30),
+                               static_cast<lv_coord_t>(y + 19)};
+        char text[3];
+        snprintf(text, sizeof(text), "%d", hour);
+        lv_draw_label(ctx, &label, &box, text, nullptr);
+    }
+
+    draw((now.tm_hour % 12) * 30.0f + now.tm_min * 0.5f, 0, 125, 12);
+    draw(now.tm_min * 6.0f, 0, 195, 7);
+    line.color = lv_palette_main(LV_PALETTE_RED);
+    draw(now.tm_sec * 6.0f, -30, 210, 3);
+}
+
+static void updateStandbyClock(lv_timer_t *) {
+    if (objects.standby_screen == nullptr)
+        return;
+    if (standbyClock == nullptr) {
+        standbyClock = lv_obj_create(objects.standby_screen);
+        lv_obj_remove_style_all(standbyClock);
+        lv_obj_set_size(standbyClock, 480, 480);
+        lv_obj_clear_flag(standbyClock, LV_OBJ_FLAG_CLICKABLE); // a tap still wakes the machine
+        lv_obj_move_background(standbyClock);
+        lv_obj_add_event_cb(standbyClock, drawStandbyClock, LV_EVENT_DRAW_MAIN, nullptr);
+        lv_obj_add_event_cb(standbyClock, [](lv_event_t *) { standbyClock = nullptr; }, LV_EVENT_DELETE, nullptr);
+    }
+    // The normal screen stays for messages (errors, pairing, updates) and until the time is known.
+    struct tm now;
+    const bool show = getLocalTime(&now, 0) && lv_obj_has_flag(objects.status, LV_OBJ_FLAG_HIDDEN);
+    static int drawnSecond = -1;
+    // Opacity, not the hidden flag: the generated code rewrites that on every tick. Set only on change, as each set redraws.
+    const lv_opa_t opa = show ? LV_OPA_COVER : LV_OPA_TRANSP;
+    if (lv_obj_get_style_opa(standbyClock, LV_PART_MAIN) != opa || lv_obj_get_style_opa(objects.time, LV_PART_MAIN) == opa) {
+        lv_obj_set_style_opa(standbyClock, opa, LV_PART_MAIN);
+        lv_obj_set_style_opa(objects.time, show ? LV_OPA_TRANSP : LV_OPA_COVER, LV_PART_MAIN);
+        lv_obj_set_style_opa(objects.obj3, show ? LV_OPA_TRANSP : LV_OPA_COVER, LV_PART_MAIN); // logo
+        lv_obj_set_style_translate_y(objects.touch_icon, show ? -30 : 0, LV_PART_MAIN);       // clear of the 6
+    }
+    if (show && now.tm_sec != drawnSecond) {
+        drawnSecond = now.tm_sec;
+        lv_obj_invalidate(standbyClock);
+    }
+}
+
 void DefaultUI::init() {
     profileManager = controller->getProfileManager();
     auto triggerRender = [this](Event const &) { rerender = true; };
@@ -579,6 +663,7 @@ void DefaultUI::onVolumetricDelete() {
 
 void DefaultUI::setupPanel() {
     ui_init();
+    lv_timer_create(updateStandbyClock, 100, nullptr); // short, so seconds tick evenly
     gaugeSetpointsInside = controller->areGaugeSetpointsInside();
     applyGaugeSetpointStyle(gaugeSetpointsInside);
     setupState();
