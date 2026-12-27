@@ -339,13 +339,13 @@ msgstr "Alle Shots"
 msgid "Allow local firmware uploads"
 msgstr "Lokale Firmware-Uploads erlauben"
 
-#: src/pages/Settings/tabs/SystemTab.jsx
-msgid "Allows flashing custom firmware binaries over your local network via POST /api/ota/upload. Off by default."
-msgstr "Ermöglicht das Flashen eigener Firmware-Binaries über dein lokales Netzwerk via POST /api/ota/upload. Standardmäßig deaktiviert."
-
 #: src/pages/Settings/tabs/McpSection.jsx
 msgid "Allow write access"
 msgstr "Schreibzugriff erlauben"
+
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Allows flashing custom firmware binaries over your local network via POST /api/ota/upload. Off by default."
+msgstr "Ermöglicht das Flashen eigener Firmware-Binaries über dein lokales Netzwerk via POST /api/ota/upload. Standardmäßig deaktiviert."
 
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Alt Relay / SSR2 Function"
@@ -1160,6 +1160,7 @@ msgstr "Verlauf konnte nicht gelöscht werden: {0}"
 msgid "Could not delete history. Please try again."
 msgstr "Verlauf konnte nicht gelöscht werden. Bitte erneut versuchen."
 
+#: src/pages/ShotAnalyzer/components/library/LibraryDropdown.jsx
 #: src/pages/ShotHistory/index.jsx
 msgid "Could not delete shot {id}. Please try again."
 msgstr "Shot {id} konnte nicht gelöscht werden. Bitte erneut versuchen."

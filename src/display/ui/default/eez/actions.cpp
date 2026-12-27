@@ -250,6 +250,18 @@ void action_on_simple_process_toggle(lv_event_t *e) {
 
 void action_on_profile_load(lv_event_t *e) { controller.getUI()->onProfileSelect(); };
 
+void action_on_profile_selector_close(lv_event_t *e) { controller.getUI()->onProfileSelectorClose(); }
+
+void action_on_profile_layout_single(lv_event_t *e) { controller.getUI()->onProfileLayoutSelect(PROFILE_SELECTOR_SINGLE); }
+
+void action_on_profile_layout_grid(lv_event_t *e) { controller.getUI()->onProfileLayoutSelect(PROFILE_SELECTOR_GRID); }
+
+void action_on_profile_layout_menu_open(lv_event_t *e) { controller.getUI()->setProfileLayoutMenuOpen(true); }
+
+void action_on_profile_layout_menu_close(lv_event_t *e) { controller.getUI()->setProfileLayoutMenuOpen(false); }
+
+void action_on_profile_tile_select(lv_event_t *e) { controller.getUI()->onProfileTileSelect(lv_event_get_current_target(e)); };
+
 void action_on_previous_profile(lv_event_t *e) { controller.getUI()->onPreviousProfile(); };
 
 void action_on_next_profile(lv_event_t *e) { controller.getUI()->onNextProfile(); };
@@ -354,6 +366,8 @@ void action_on_screen_load(lv_event_t *e) {
     applyClickArea(objects.next_profile_1, 30);
     applyClickArea(objects.profile_simple_toggle, 20); // profile image/details toggle
     applyClickArea(objects.profile_chart_toggle, 20);
+    applyClickArea(objects.close_profile_selector, 30);
+    applyClickArea(objects.profile_layout_menu_button, 16);
     applyClickArea(objects.btn_brew_1, 15);
     applyClickArea(objects.btn_steam_1, 15);
     applyClickArea(objects.btn_water_1, 15);

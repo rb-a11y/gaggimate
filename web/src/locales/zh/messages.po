@@ -339,13 +339,13 @@ msgstr "全部萃取"
 msgid "Allow local firmware uploads"
 msgstr "允许本地固件上传"
 
-#: src/pages/Settings/tabs/SystemTab.jsx
-msgid "Allows flashing custom firmware binaries over your local network via POST /api/ota/upload. Off by default."
-msgstr "允许通过本地网络使用 POST /api/ota/upload 刷写自定义固件二进制文件。默认关闭。"
-
 #: src/pages/Settings/tabs/McpSection.jsx
 msgid "Allow write access"
 msgstr "允许写入"
+
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Allows flashing custom firmware binaries over your local network via POST /api/ota/upload. Off by default."
+msgstr "允许通过本地网络使用 POST /api/ota/upload 刷写自定义固件二进制文件。默认关闭。"
 
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Alt Relay / SSR2 Function"
@@ -1160,6 +1160,7 @@ msgstr "无法删除历史记录:{0}"
 msgid "Could not delete history. Please try again."
 msgstr "无法删除历史记录,请重试。"
 
+#: src/pages/ShotAnalyzer/components/library/LibraryDropdown.jsx
 #: src/pages/ShotHistory/index.jsx
 msgid "Could not delete shot {id}. Please try again."
 msgstr "无法删除萃取记录 {id},请重试。"

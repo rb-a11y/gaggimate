@@ -339,13 +339,13 @@ msgstr "すべてのショット"
 msgid "Allow local firmware uploads"
 msgstr "ローカルファームウェアのアップロードを許可"
 
-#: src/pages/Settings/tabs/SystemTab.jsx
-msgid "Allows flashing custom firmware binaries over your local network via POST /api/ota/upload. Off by default."
-msgstr "ローカルネットワーク経由で POST /api/ota/upload を使ってカスタムファームウェアのバイナリをフラッシュできます。デフォルトでは無効です。"
-
 #: src/pages/Settings/tabs/McpSection.jsx
 msgid "Allow write access"
 msgstr "書き込みを許可"
+
+#: src/pages/Settings/tabs/SystemTab.jsx
+msgid "Allows flashing custom firmware binaries over your local network via POST /api/ota/upload. Off by default."
+msgstr "ローカルネットワーク経由で POST /api/ota/upload を使ってカスタムファームウェアのバイナリをフラッシュできます。デフォルトでは無効です。"
 
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Alt Relay / SSR2 Function"
@@ -1160,6 +1160,7 @@ msgstr "履歴を削除できませんでした: {0}"
 msgid "Could not delete history. Please try again."
 msgstr "履歴を削除できませんでした。もう一度お試しください。"
 
+#: src/pages/ShotAnalyzer/components/library/LibraryDropdown.jsx
 #: src/pages/ShotHistory/index.jsx
 msgid "Could not delete shot {id}. Please try again."
 msgstr "ショット {id} を削除できませんでした。もう一度お試しください。"
