@@ -1,5 +1,4 @@
 #include "WebSocketHandler.h"
-#include <esp_timer.h>
 #include <algorithm>
 #include <display/core/Controller.h>
 #include <display/core/ProfileManager.h>
@@ -11,6 +10,7 @@
 #include <display/util/PsramStlAllocator.h>
 #include <display/util/PsramWsBuffer.h>
 #include <display/util/mathutils.h>
+#include <esp_timer.h>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -299,8 +299,7 @@ void WebSocketHandler::handleWebSocketData(AsyncWebSocket *server, AsyncWebSocke
                 } else if (msgType == "req:steam:toggle") {
                     controller->toggleSteamHeater();
                 } else if (msgType == "req:scale:tare") {
-                    controller->getClientController()->tareHardwareScale();
-                    pluginManager->trigger("webui:scale:tare");
+                    controller->tareScales();
                 } else if (msgType == "req:flush:stop") {
                     handleFlushStop(client->id(), doc);
                 } else if (auto it = pluginRequestHandlers.find(msgType); it != pluginRequestHandlers.end()) {

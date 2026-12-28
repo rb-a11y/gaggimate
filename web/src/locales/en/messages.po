@@ -2254,7 +2254,6 @@ msgid "Grind"
 msgstr "Grind"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "Grind"
@@ -2276,10 +2275,6 @@ msgstr "Grind once with GbS to see which recipe number your grinder reports."
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "Grind Setting"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "Grind target"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3212,6 +3207,10 @@ msgstr "No Profile Loaded"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "No sample data available for analysis."
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "No scale"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5488,6 +5487,7 @@ msgstr "T"
 msgid "Tap a profile to select it."
 msgstr "Tap a profile to select it."
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tare"
@@ -6512,6 +6512,11 @@ msgstr "Week: {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "weeks"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "Weigh"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

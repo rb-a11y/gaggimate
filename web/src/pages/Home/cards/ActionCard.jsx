@@ -5,8 +5,6 @@ import { getPrimaryIcon, getPrimaryLabel } from '../utils.js';
 import { WarningIcon } from '../../../components/WarningIcon.jsx';
 import { activeWarnings, WARNING_LEVEL } from '../../../utils/warnings.js';
 import { useEffect, useState } from 'preact/hooks';
-import TargetToggle from '../TargetToggle.jsx';
-import Adjuster from '../Adjuster.jsx';
 import { FlushButton } from '../FlushButton.jsx';
 
 export function ActionCard({
@@ -14,38 +12,30 @@ export function ActionCard({
   isActive,
   isFinished,
   isBrewing,
-  isGrinding,
   isFlushing,
   activate,
   deactivate,
   clear,
   startFlush,
   stopFlush,
+  currentWeight,
+  scaleSource,
+  tare,
   inCard = false,
   currentTemperature,
   targetTemperature,
-  changeTarget,
-  grindTarget,
-  volumetricAvailable,
-  grindTargetDuration,
-  grindTargetVolume,
-  raiseTarget,
-  lowerTarget,
   warnings = [],
   systemMessage = '',
 }) {
   const { t } = useLingui();
   const [preheated, setPreheated] = useState(false);
-  const showPrimary = mode === 1 || mode === 3 || mode === 4;
+  const showPrimary = mode === 1 || mode === 3;
+  const showWeigh = mode === 4;
+  const hasScale = scaleSource === 'bluetooth' || scaleSource === 'hardware';
   const showStandby = mode === 0;
   const showSteam = mode === 2;
 
   const showFlush = isBrewing && (isFlushing || (!isActive && !isFinished)); // stays mounted while held
-  const grindValue =
-    grindTarget === 1 && volumetricAvailable
-      ? `${grindTargetVolume}g`
-      : `${Math.round(grindTargetDuration / 1000)}s`;
-
   const handlePrimary = () => {
     if (isActive) deactivate();
     else if (isFinished) clear();
@@ -66,17 +56,9 @@ export function ActionCard({
     <div
       className={`grid grid-cols-[1fr_auto_1fr] items-center ${inCard ? '' : 'card bg-base-100 rounded-xl p-3'}`}
     >
-      {isGrinding && (
-        <div className='col-span-full mb-4 flex flex-col gap-4'>
-          <div className='flex justify-center'>
-            <TargetToggle value={grindTarget ? 1 : 0} onChange={changeTarget} />
-          </div>
-          <Adjuster
-            label={t`Grind target`}
-            value={grindValue}
-            onDecrease={lowerTarget}
-            onIncrease={raiseTarget}
-          />
+      {showWeigh && (
+        <div className='text-base-content col-span-full mb-4 text-center text-4xl font-bold tabular-nums'>
+          {hasScale ? `${(currentWeight ?? 0).toFixed(1)} g` : t`No scale`}
         </div>
       )}
       {!showStandby && (
@@ -100,6 +82,11 @@ export function ActionCard({
           title={primaryLabel}
         >
           <FontAwesomeIcon icon={getPrimaryIcon(isActive, isFinished)} className='text-2xl' />
+        </button>
+      )}
+      {showWeigh && (
+        <button type='button' className='btn btn-primary btn-lg rounded-full' onClick={tare}>
+          {t`Tare`}
         </button>
       )}
       {showStandby && (
@@ -133,14 +120,15 @@ ActionCard.propTypes = {
   isActive: PropTypes.bool.isRequired,
   isFinished: PropTypes.bool.isRequired,
   isBrewing: PropTypes.bool.isRequired,
-  isGrinding: PropTypes.bool.isRequired,
-  isGrindAvailable: PropTypes.bool.isRequired,
   isFlushing: PropTypes.bool.isRequired,
   activate: PropTypes.func.isRequired,
   deactivate: PropTypes.func.isRequired,
   clear: PropTypes.func.isRequired,
   startFlush: PropTypes.func.isRequired,
   stopFlush: PropTypes.func.isRequired,
+  currentWeight: PropTypes.number,
+  scaleSource: PropTypes.string,
+  tare: PropTypes.func.isRequired,
   inCard: PropTypes.bool,
   warnings: PropTypes.array,
   systemMessage: PropTypes.string,

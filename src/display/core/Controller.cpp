@@ -16,6 +16,7 @@
 #include <display/core/static_profiles.h>
 #include <display/core/zones.h>
 #include <display/plugins/AutoWakeupPlugin.h>
+#include <display/plugins/BLEScalePlugin.h>
 #include <display/plugins/BoilerFillPlugin.h>
 #include <display/plugins/CleaningSchedulePlugin.h>
 #include <display/plugins/LedControlPlugin.h>
@@ -27,7 +28,6 @@
 #include <display/plugins/mahlkonig/MahlkonigPlugin.h>
 #include <display/util/FsUtil.h>
 #ifndef GAGGIMATE_SIM // network/BLE plugins are device-only
-#include <display/plugins/BLEScalePlugin.h>
 #include <display/plugins/HomekitPlugin.h>
 #include <display/plugins/ImprovPlugin.h>
 #include <display/plugins/MQTTPlugin.h>
@@ -611,6 +611,9 @@ void Controller::loop() {
         wifiConnectedPending = false;
         pluginManager->trigger("controller:wifi:connect", "AP", isApConnection ? 1 : 0);
     }
+
+    if (tapTarePending.exchange(false)) // not from the measurement callback: taring writes to the scale
+        tareScales();
 
     warnings.loop();
     pluginManager->loop();
@@ -1544,6 +1547,8 @@ void Controller::onVolumetricMeasurement(double measurement, VolumetricMeasureme
     // locked. This keeps shot history, the UI, and process volume in agreement
     // if another scale remains healthy after the selected scale stops reporting.
     if (source == getEffectiveScaleSource()) {
+        if (mode == MODE_GRIND && tapDetector.feed(static_cast<float>(measurement), millis()))
+            tapTarePending = true;
         pluginManager->trigger(F("controller:volumetric-measurement:active:change"), "value",
                                normalizeWeightForDisplay(effectiveMeasurement));
     }
@@ -1575,9 +1580,9 @@ VolumetricMeasurementSource Controller::getPreferredScaleSource() const {
 }
 
 VolumetricMeasurementSource Controller::getActiveScaleSource() const {
-    // Always use BT scale for grinding
-    if (mode == MODE_GRIND) {
-        return getGrindScaleSource();
+    // Weigh mode (the old grind mode) shows a Bluetooth scale first, else whatever scale works
+    if (mode == MODE_GRIND && isBluetoothScaleHealthy()) {
+        return VolumetricMeasurementSource::BLUETOOTH;
     }
 
     const auto preferred = getPreferredScaleSource();
@@ -1651,6 +1656,12 @@ bool Controller::isHardwareScaleHealthy() const {
     }
     const unsigned long lastMeasurement = lastHardwareMeasurement.load();
     return lastMeasurement != 0 && millis() - lastMeasurement < HARDWARE_GRACE_PERIOD_MS;
+}
+
+void Controller::tareScales() {
+    comms.tareHardwareScale();
+    BLEScales.tare();
+    pluginManager->trigger("webui:scale:tare");
 }
 
 void Controller::onFlush() {

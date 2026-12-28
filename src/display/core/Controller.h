@@ -12,6 +12,7 @@
 #include <display/core/WarningManager.h>
 #include <display/core/process/Process.h>
 #include <display/drivers/Driver.h>
+#include <display/util/DoubleTapDetector.h>
 #include <memory>
 #include <mutex>
 #include <vector>
@@ -132,6 +133,7 @@ class Controller {
     void clear();
     void activateGrind();
     void deactivateGrind();
+    void tareScales();
     void activateStandby();
     void deactivateStandby();
     void onOTAUpdate();
@@ -290,9 +292,9 @@ class Controller {
     RelayCommand lastWater{};
     bool lastAlt = false;
     std::atomic<bool> controlStateSent{false};
-    std::atomic<bool> stateResendPending{false}; // set from comms threads, serviced in loop()
+    std::atomic<bool> stateResendPending{false};        // set from comms threads, serviced in loop()
     std::atomic<bool> forgetControllerRequested{false}; // set by forgetController(), serviced in loop()
-    unsigned long settleResendAt = 0;            // one full re-send once a fresh link has settled (0 = none)
+    unsigned long settleResendAt = 0;                   // one full re-send once a fresh link has settled (0 = none)
     static const unsigned long STATE_SETTLE_RESEND_MS = 5000;
     void requestStateResend() { stateResendPending = true; }
 
@@ -360,6 +362,8 @@ class Controller {
 
     // Bluetooth scale connection monitoring
     VolumetricMeasurementSource currentVolumetricSource = VolumetricMeasurementSource::INACTIVE;
+    DoubleTapDetector tapDetector;           // double tap on the scale tares it in weigh mode
+    std::atomic<bool> tapTarePending{false}; // set on the scale task, served by loop()
     std::atomic<unsigned long> lastBluetoothMeasurement{0};
     std::atomic<unsigned long> lastHardwareMeasurement{0};
 #ifdef NIGHTLY_BUILD

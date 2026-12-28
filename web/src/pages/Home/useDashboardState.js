@@ -48,12 +48,10 @@ export function useDashboardState() {
   const isSmartGrindEnabled = settings?.smartGrindActive || false;
   const altRelayFunction = settings?.altRelayFunction ?? 1;
   const isGrindAvailable = grindAvailable(settings, caps);
-  const showGrindTab = isGrindAvailable || isGrinding;
   // Dual boilers steam and dispense water from brew mode; keep a hidden tab while it is the current mode.
   const steamWaterAvailable = !caps?.dualBoiler;
   const visibleModes = MODES.filter(m => {
     if (m.id === mode) return true;
-    if (m.id === 4) return showGrindTab;
     if (m.id === 2 || m.id === 3) return steamWaterAvailable;
     return true;
   });
@@ -99,6 +97,8 @@ export function useDashboardState() {
     send('req:process:clear');
     setFlushPending(false);
   };
+
+  const tare = () => send('req:scale:tare');
 
   const startFlush = () => {
     if (isFlushing) return;
@@ -151,6 +151,7 @@ export function useDashboardState() {
     currentFlow: s.currentFlow,
     targetFlow: s.targetFlow,
     currentWeight: s.currentWeight,
+    scaleSource: s.activeScaleSource,
     currentPumpPower: s.currentPumpPower ?? 0,
     currentBoilerPower: s.currentBoilerPower ?? 0,
     currentPuckResistance: s.currentPuckResistance ?? 0,
@@ -174,7 +175,6 @@ export function useDashboardState() {
     isBrewing,
     isGrinding,
     isGrindAvailable,
-    showGrindTab,
     visibleModes,
     // water level
     ledControl,
@@ -192,6 +192,7 @@ export function useDashboardState() {
     clear,
     startFlush,
     stopFlush,
+    tare,
     raiseTemp,
     lowerTemp,
     raiseTarget,

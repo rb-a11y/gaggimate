@@ -2,7 +2,7 @@ import { faPowerOff } from '@fortawesome/free-solid-svg-icons/faPowerOff';
 import { faMugHot } from '@fortawesome/free-solid-svg-icons/faMugHot';
 import { faWind } from '@fortawesome/free-solid-svg-icons/faWind';
 import { faDroplet } from '@fortawesome/free-solid-svg-icons/faDroplet';
-import { faMortarPestle } from '@fortawesome/free-solid-svg-icons/faMortarPestle';
+import { faScaleBalanced } from '@fortawesome/free-solid-svg-icons/faScaleBalanced';
 import { faPause } from '@fortawesome/free-solid-svg-icons/faPause';
 import { faCheck } from '@fortawesome/free-solid-svg-icons/faCheck';
 import { faPlay } from '@fortawesome/free-solid-svg-icons/faPlay';
@@ -20,7 +20,7 @@ export const MODES = [
     iconRotation: 90,
   },
   { id: 3, icon: faDroplet, labelMsg: msg({ message: 'Water', context: 'machine mode' }) },
-  { id: 4, icon: faMortarPestle, labelMsg: msg({ message: 'Grind', context: 'machine mode' }) },
+  { id: 4, icon: faScaleBalanced, labelMsg: msg({ message: 'Weigh', context: 'machine mode' }) },
 ].map(m => ({
   ...m,
   get label() {

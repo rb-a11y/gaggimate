@@ -22,7 +22,10 @@
 #include "esp_sntp.h"
 
 #include <display/ui/default/eez/images.h>
+#include <display/ui/default/eez/styles.h>
 #include <display/ui/default/eez/ui.h>
+
+LV_IMG_DECLARE(img_scales_80x80);
 
 static EffectManager effect_mgr;
 
@@ -394,6 +397,7 @@ void DefaultUI::loop() {
 
         handleScreenChange();
         currentScreen = static_cast<ScreensEnum>(eez_flow_get_current_screen());
+        updateWeighScreen();
         updateProfilePreview();
         effect_mgr.evaluate_all();
 
@@ -635,8 +639,6 @@ void DefaultUI::setupState() {
                           [this]() {
                               int radius = 135;
                               int count = 4;
-                              if (!grindAvailable)
-                                  count--;
                               if (dualBoiler)
                                   count--;
                               int step = 360 / count;
@@ -645,9 +647,52 @@ void DefaultUI::setupState() {
                               positionMenuIcon(objects.btn_steam_1, step * 1 - rotationOffset, radius);
                               positionMenuIcon(objects.btn_water_1, step * 2 - rotationOffset, radius);
                               positionMenuIcon(objects.btn_grind_1, step * 3 - rotationOffset, radius);
+                              lv_obj_set_style_bg_img_src(objects.btn_grind_1, &img_scales_80x80,
+                                                          LV_PART_MAIN | LV_STATE_DEFAULT);
                               // positionMenuIcon(objects.btn_settings_1, step * (3 + iconOffset) - rotationOffset, radius);
                           },
-                          &grindAvailable);
+                          &dualBoiler);
+}
+
+// Weigh mode replaces grind: EEZ Studio owns the grind screen, so its grind controls are parked in a hidden
+// container (the generated tick still toggles their flags) and the weight readout and tare button are added here.
+void DefaultUI::updateWeighScreen() {
+    if (currentScreen != SCREEN_ID_GRIND_SCREEN || objects.grind_screen == nullptr)
+        return;
+    lv_obj_t *content = lv_obj_get_parent(objects.main_label4);
+    if (lv_obj_get_parent(objects.grind_start_button) == content) { // freshly (re)created screen
+        lv_obj_t *parked = lv_obj_create(content);
+        lv_obj_add_flag(parked, LV_OBJ_FLAG_HIDDEN);
+        for (lv_obj_t *obj : {objects.grind_start_button, objects.mode_switch1, objects.target_weight, objects.target_time})
+            lv_obj_set_parent(obj, parked);
+        lv_label_set_text_static(objects.main_label4, "Weigh");
+
+        weighLabel = lv_label_create(content);
+        add_style_text_theme_color(weighLabel);
+        lv_obj_set_style_text_font(weighLabel, &lv_font_montserrat_34, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_align(weighLabel, LV_ALIGN_CENTER, 0, 0);
+
+        lv_obj_t *button = lv_btn_create(content);
+        lv_obj_set_size(button, 140, 56);
+        lv_obj_align(button, LV_ALIGN_CENTER, 0, 100);
+        lv_obj_set_style_bg_opa(button, LV_OPA_TRANSP, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_width(button, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_set_style_border_color(button, lv_color_hex(theme_colors[eez_flow_get_selected_theme_index()][0]),
+                                      LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_obj_add_event_cb(
+            button, [](lv_event_t *e) { static_cast<Controller *>(lv_event_get_user_data(e))->tareScales(); }, LV_EVENT_CLICKED,
+            controller);
+        lv_obj_t *caption = lv_label_create(button);
+        add_style_text_theme_color(caption);
+        lv_obj_set_style_text_font(caption, &lv_font_montserrat_24, LV_PART_MAIN | LV_STATE_DEFAULT);
+        lv_label_set_text_static(caption, "Tare");
+        lv_obj_center(caption);
+    }
+    const auto source = controller->getActiveScaleSource();
+    if (source == VolumetricMeasurementSource::BLUETOOTH || source == VolumetricMeasurementSource::HARDWARE)
+        lv_label_set_text_fmt(weighLabel, "%s g", String(activeWeight, 1).c_str());
+    else
+        lv_label_set_text_static(weighLabel, "No scale");
 }
 
 // AP mode: join-network QR (the captive portal opens the web UI); on Wi-Fi: the device URL.
@@ -776,8 +821,6 @@ void DefaultUI::updateState() {
     targetTemp = static_cast<int>(controller->getTargetTemp());
     pressureAvailable = controller->getSystemInfo().capabilities.pressure ? 1 : 0;
     wifiConnected = WiFi.status() == WL_CONNECTED;
-    grindAvailable = settings.isSmartGrindActive() ||
-                     (!controller->getSystemInfo().capabilities.dualBoiler && settings.getAltRelayFunction() == ALT_RELAY_GRIND);
     dualBoiler = controller->getSystemInfo().capabilities.dualBoiler ? 1 : 0;
 
     uiFlags.brew_adjustments(brewScreenState == BrewScreenState::Settings);
@@ -839,7 +882,7 @@ void DefaultUI::updateSystemStatus() {
     systemStatus.update_available(updateAvailable);
     systemStatus.in_menu(currentScreen == SCREEN_ID_MENU_SCREEN_NEW);
     systemStatus.pressure_available(pressureAvailable);
-    systemStatus.grind_available(grindAvailable);
+    systemStatus.grind_available(true); // the menu slot is Weigh, always offered
     systemStatus.mode(mode);
     systemStatus.dual_boiler(dualBoiler);
     const String ip = apActive ? String("4.4.4.1") : WiFi.localIP().toString();

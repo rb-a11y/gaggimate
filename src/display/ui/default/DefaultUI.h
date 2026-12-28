@@ -89,6 +89,7 @@ class DefaultUI {
     void setupState();
 
     void handleScreenChange();
+    void updateWeighScreen();
     void updateAccessQrCode(lv_obj_t *qrcode);
     static ScreensEnum screenForMode(int mode);
 
@@ -200,8 +201,8 @@ class DefaultUI {
     int waitingForController = false;
     int dualBoiler = false;
     int initialized = false;
-    bool welcomeActive = false; // first-run welcome screen, shown until setup is done or skipped
-    int grindAvailable = false;
+    bool welcomeActive = false;     // first-run welcome screen, shown until setup is done or skipped
+    lv_obj_t *weighLabel = nullptr; // only valid while the grind screen exists
 
     // Seasonal flags
     int christmasMode = false;
