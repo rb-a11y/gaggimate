@@ -1575,9 +1575,9 @@ VolumetricMeasurementSource Controller::getPreferredScaleSource() const {
 }
 
 VolumetricMeasurementSource Controller::getActiveScaleSource() const {
-    // Always use BT scale for grinding
-    if (mode == MODE_GRIND) {
-        return getGrindScaleSource();
+    // Weigh mode (the old grind mode) shows a Bluetooth scale first, else whatever scale works
+    if (mode == MODE_GRIND && isBluetoothScaleHealthy()) {
+        return VolumetricMeasurementSource::BLUETOOTH;
     }
 
     const auto preferred = getPreferredScaleSource();
@@ -1651,6 +1651,12 @@ bool Controller::isHardwareScaleHealthy() const {
     }
     const unsigned long lastMeasurement = lastHardwareMeasurement.load();
     return lastMeasurement != 0 && millis() - lastMeasurement < HARDWARE_GRACE_PERIOD_MS;
+}
+
+void Controller::tareScales() {
+    comms.tareHardwareScale();
+    BLEScales.tare();
+    pluginManager->trigger("webui:scale:tare");
 }
 
 void Controller::onFlush() {

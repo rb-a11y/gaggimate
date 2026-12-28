@@ -2254,7 +2254,6 @@ msgid "Grind"
 msgstr "研磨"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "研磨"
@@ -2276,10 +2275,6 @@ msgstr "使用 GbS 研磨一次，即可查看磨豆机报告的配方编号。"
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "研磨度"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "研磨目标"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3212,6 +3207,10 @@ msgstr "未加载曲线"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "没有可供分析的样本数据。"
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "无秤"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5488,6 +5487,7 @@ msgstr "二"
 msgid "Tap a profile to select it."
 msgstr "点按曲线即可选择。"
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "去皮"
@@ -6512,6 +6512,11 @@ msgstr "周：{startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "周"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "称重"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

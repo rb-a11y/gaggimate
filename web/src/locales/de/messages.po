@@ -2254,7 +2254,6 @@ msgid "Grind"
 msgstr "Mahlen"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "Mahlen"
@@ -2276,10 +2275,6 @@ msgstr "Mahle einmal mit GbS, um zu sehen, welche Rezeptnummer deine Mühle meld
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "Mahlgrad"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "Mahlziel"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3212,6 +3207,10 @@ msgstr "Kein Profil geladen"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "Keine Messdaten für die Analyse verfügbar."
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "Keine Waage"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5488,6 +5487,7 @@ msgstr "D"
 msgid "Tap a profile to select it."
 msgstr "Tippe auf ein Profil, um es auszuwählen."
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tarieren"
@@ -6512,6 +6512,11 @@ msgstr "Woche: {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "Wochen"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "Wiegen"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

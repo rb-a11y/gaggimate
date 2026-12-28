@@ -38,7 +38,10 @@ void SmartDosePlugin::setup(Controller *c, PluginManager *pm) {
     pm->on("controller:volumetric-measurement:hardware:change",
            [this](Event const &e) { measurement(e.getFloat("value"), true); });
     pm->on("webui:ws:register", [this](Event const &e) { registerWsHandlers(e.getPointer<WebSocketHandler>("ws")); });
-    pm->on("webui:scale:tare", [this](Event const &) { onTare(true); });
+    pm->on("webui:scale:tare", [this](Event const &) {
+        onTare(true);
+        onTare(false);
+    });
 }
 void SmartDosePlugin::registerWsHandlers(WebSocketHandler *ws) {
     if (ws == nullptr)

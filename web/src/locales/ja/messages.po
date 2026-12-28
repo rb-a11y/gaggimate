@@ -2254,7 +2254,6 @@ msgid "Grind"
 msgstr "グラインド"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "グラインド"
@@ -2276,10 +2275,6 @@ msgstr "GbS で一度挽いて、グラインダーが報告するレシピ番�
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "挽き目"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "グラインド目標"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3212,6 +3207,10 @@ msgstr "プロファイルが読み込まれていません"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "分析に使用できるサンプルデータがありません。"
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "スケールなし"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5488,6 +5487,7 @@ msgstr "火"
 msgid "Tap a profile to select it."
 msgstr "プロファイルをタップすると選択できます。"
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "風袋引き"
@@ -6512,6 +6512,11 @@ msgstr "週: {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "週"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "計量"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

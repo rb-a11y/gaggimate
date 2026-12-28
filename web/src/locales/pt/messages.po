@@ -2262,7 +2262,6 @@ msgid "Grind"
 msgstr "Moagem"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "Moagem"
@@ -2284,10 +2283,6 @@ msgstr "Moa uma vez com GbS para ver qual número de receita o seu moedor inform
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "Ajuste de moagem"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "Alvo de moagem"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3220,6 +3215,10 @@ msgstr "Nenhum perfil carregado"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "Não há dados de amostra disponíveis para análise."
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "Sem balança"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5496,6 +5495,7 @@ msgstr "T"
 msgid "Tap a profile to select it."
 msgstr "Toque em um perfil para selecioná-lo."
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tarar"
@@ -6520,6 +6520,11 @@ msgstr "Semana: {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "semanas"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "Pesar"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

@@ -2254,7 +2254,6 @@ msgid "Grind"
 msgstr "Mouture"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "Mouture"
@@ -2276,10 +2275,6 @@ msgstr "Moulez une fois avec GbS pour voir quel numéro de recette votre moulin 
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "Réglage de mouture"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "Cible de mouture"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3212,6 +3207,10 @@ msgstr "Aucun profil chargé"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "Aucune donnée d'échantillon disponible pour l'analyse."
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "Aucune balance"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5488,6 +5487,7 @@ msgstr "M"
 msgid "Tap a profile to select it."
 msgstr "Touchez un profil pour le sélectionner."
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tarer"
@@ -6512,6 +6512,11 @@ msgstr "Semaine : {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "semaines"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "Peser"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx

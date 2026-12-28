@@ -2258,7 +2258,6 @@ msgid "Grind"
 msgstr "Macinatura"
 
 #: src/app/machineStatus.js
-#: src/pages/Home/utils.js
 msgctxt "machine mode"
 msgid "Grind"
 msgstr "Macinatura"
@@ -2280,10 +2279,6 @@ msgstr "Macina una volta con GbS per vedere quale numero di ricetta riporta il m
 #: src/pages/ShotHistory/ShotNotesCard.jsx
 msgid "Grind Setting"
 msgstr "Grado di macinatura"
-
-#: src/pages/Home/cards/ActionCard.jsx
-msgid "Grind target"
-msgstr "Obiettivo di macinatura"
 
 #: src/pages/Home/cards/ProfileCard.jsx
 #: src/pages/Home/utils.js
@@ -3216,6 +3211,10 @@ msgstr "Nessun profilo caricato"
 #: src/pages/ShotAnalyzer/services/analyzer/shotAnalysis.js
 msgid "No sample data available for analysis."
 msgstr "Nessun dato di campionamento disponibile per l'analisi."
+
+#: src/pages/Home/cards/ActionCard.jsx
+msgid "No scale"
+msgstr "Nessuna bilancia"
 
 #: src/pages/Settings/tabs/BluetoothTab.jsx
 msgid "No scales found"
@@ -5492,6 +5491,7 @@ msgstr "M"
 msgid "Tap a profile to select it."
 msgstr "Tocca un profilo per selezionarlo."
 
+#: src/pages/Home/cards/ActionCard.jsx
 #: src/pages/Settings/tabs/MachineTab.jsx
 msgid "Tare"
 msgstr "Tara"
@@ -6516,6 +6516,11 @@ msgstr "Settimana: {startText} - {endText}"
 #: src/pages/Settings/tabs/CleaningSection.jsx
 msgid "weeks"
 msgstr "settimane"
+
+#: src/pages/Home/utils.js
+msgctxt "machine mode"
+msgid "Weigh"
+msgstr "Pesa"
 
 #: src/pages/DashboardSettings/index.jsx
 #: src/pages/Home/cards/ProfileCard.jsx
