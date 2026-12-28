@@ -25,6 +25,8 @@
 #include <display/ui/default/eez/styles.h>
 #include <display/ui/default/eez/ui.h>
 
+LV_IMG_DECLARE(img_scales_80x80);
+
 static EffectManager effect_mgr;
 
 static constexpr uint32_t STARTUP_FADE_MS = 1000; // start screen fade-in duration on power-up
@@ -645,6 +647,8 @@ void DefaultUI::setupState() {
                               positionMenuIcon(objects.btn_steam_1, step * 1 - rotationOffset, radius);
                               positionMenuIcon(objects.btn_water_1, step * 2 - rotationOffset, radius);
                               positionMenuIcon(objects.btn_grind_1, step * 3 - rotationOffset, radius);
+                              lv_obj_set_style_bg_img_src(objects.btn_grind_1, &img_scales_80x80,
+                                                          LV_PART_MAIN | LV_STATE_DEFAULT);
                               // positionMenuIcon(objects.btn_settings_1, step * (3 + iconOffset) - rotationOffset, radius);
                           },
                           &dualBoiler);

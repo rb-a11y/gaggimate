@@ -16,8 +16,8 @@
 #include <display/core/static_profiles.h>
 #include <display/core/zones.h>
 #include <display/plugins/AutoWakeupPlugin.h>
-#include <display/plugins/BoilerFillPlugin.h>
 #include <display/plugins/BLEScalePlugin.h>
+#include <display/plugins/BoilerFillPlugin.h>
 #include <display/plugins/CleaningSchedulePlugin.h>
 #include <display/plugins/LedControlPlugin.h>
 #include <display/plugins/SetupWizardPlugin.h>
@@ -611,6 +611,9 @@ void Controller::loop() {
         wifiConnectedPending = false;
         pluginManager->trigger("controller:wifi:connect", "AP", isApConnection ? 1 : 0);
     }
+
+    if (tapTarePending.exchange(false)) // not from the measurement callback: taring writes to the scale
+        tareScales();
 
     warnings.loop();
     pluginManager->loop();
@@ -1544,6 +1547,8 @@ void Controller::onVolumetricMeasurement(double measurement, VolumetricMeasureme
     // locked. This keeps shot history, the UI, and process volume in agreement
     // if another scale remains healthy after the selected scale stops reporting.
     if (source == getEffectiveScaleSource()) {
+        if (mode == MODE_GRIND && tapDetector.feed(static_cast<float>(measurement), millis()))
+            tapTarePending = true;
         pluginManager->trigger(F("controller:volumetric-measurement:active:change"), "value",
                                normalizeWeightForDisplay(effectiveMeasurement));
     }

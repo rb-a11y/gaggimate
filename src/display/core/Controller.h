@@ -12,6 +12,7 @@
 #include <display/core/WarningManager.h>
 #include <display/core/process/Process.h>
 #include <display/drivers/Driver.h>
+#include <display/util/DoubleTapDetector.h>
 #include <memory>
 #include <mutex>
 #include <vector>
@@ -361,6 +362,8 @@ class Controller {
 
     // Bluetooth scale connection monitoring
     VolumetricMeasurementSource currentVolumetricSource = VolumetricMeasurementSource::INACTIVE;
+    DoubleTapDetector tapDetector;           // double tap on the scale tares it in weigh mode
+    std::atomic<bool> tapTarePending{false}; // set on the scale task, served by loop()
     std::atomic<unsigned long> lastBluetoothMeasurement{0};
     std::atomic<unsigned long> lastHardwareMeasurement{0};
 #ifdef NIGHTLY_BUILD
